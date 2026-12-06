@@ -1,0 +1,407 @@
+{
+  "summary": {
+    "phase": "before_update",
+    "queries": 11,
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "mean_recall@5": 0.9444444444444444,
+    "facts_in_context": "14/14",
+    "access_violations": 0,
+    "citation_validity": "55/55"
+  },
+  "rows": [
+    {
+      "query_id": "Q01",
+      "user": "u-clerk-us",
+      "expected": [
+        "INV-1001"
+      ],
+      "retrieved": [
+        "INV-1001",
+        "INV-1001",
+        "INV-1002",
+        "PACKET-1010#p2",
+        "INV-1003"
+      ],
+      "hit@1": true,
+      "hit@3": true,
+      "hit@5": true,
+      "recall@5": 1.0,
+      "facts_in_context": {
+        "total": true,
+        "currency": true
+      },
+      "access_violations": [],
+      "citations_valid": 5,
+      "citations": 5,
+      "citation_issues": [],
+      "top_citation": {
+        "citation_id": "INV-1001#v2/chunk1",
+        "page": 1,
+        "region": [
+          0.7576,
+          0.7737,
+          7.4934,
+          5.5484
+        ],
+        "region_source": "cu_ocr (inch)",
+        "chunk_kind": "ocr"
+      }
+    },
+    {
+      "query_id": "Q02",
+      "user": "u-clerk-us",
+      "expected": [
+        "INV-1003",
+        "DN-7003"
+      ],
+      "retrieved": [
+        "INV-1003",
+        "INV-1003",
+        "DN-7003",
+        "DN-7003",
+        "DN-7003"
+      ],
+      "hit@1": true,
+      "hit@3": true,
+      "hit@5": true,
+      "recall@5": 1.0,
+      "facts_in_context": {
+        "po_number": true
+      },
+      "access_violations": [],
+      "citations_valid": 5,
+      "citations": 5,
+      "citation_issues": [],
+      "top_citation": {
+        "citation_id": "INV-1003#v2/chunk1",
+        "page": 1,
+        "region": [
+          0.7576,
+          0.7798,
+          7.4934,
+          5.5457
+        ],
+        "region_source": "cu_ocr (inch)",
+        "chunk_kind": "ocr"
+      }
+    },
+    {
+      "query_id": "Q03",
+      "user": "u-clerk-us",
+      "expected": [
+        "DN-7004"
+      ],
+      "retrieved": [
+        "DN-7004",
+        "DN-7004",
+        "DN-7004",
+        "PO-5004",
+        "INV-1004"
+      ],
+      "hit@1": true,
+      "hit@3": true,
+      "hit@5": true,
+      "recall@5": 1.0,
+      "facts_in_context": {
+        "qty_received_MN-27": true,
+        "damaged_units": true
+      },
+      "access_violations": [],
+      "citations_valid": 5,
+      "citations": 5,
+      "citation_issues": [],
+      "top_citation": {
+        "citation_id": "DN-7004#v4/chunk3",
+        "page": 1,
+        "region": [
+          1200,
+          770,
+          1900,
+          868
+        ],
+        "region_source": "model_estimated (pixel)",
+        "chunk_kind": "visual"
+      }
+    },
+    {
+      "query_id": "Q04a",
+      "user": "u-clerk-us",
+      "expected": [
+        "PO-5005"
+      ],
+      "retrieved": [
+        "PO-5005",
+        "PO-5005",
+        "INV-1005",
+        "INV-1005",
+        "GRN-7005"
+      ],
+      "hit@1": true,
+      "hit@3": true,
+      "hit@5": true,
+      "recall@5": 1.0,
+      "facts_in_context": {
+        "unit_price": true,
+        "po_version": true
+      },
+      "access_violations": [],
+      "citations_valid": 5,
+      "citations": 5,
+      "citation_issues": [],
+      "top_citation": {
+        "citation_id": "PO-5005#v4/chunk1",
+        "page": 1,
+        "region": [
+          0.7576,
+          0.773,
+          7.4934,
+          5.0703
+        ],
+        "region_source": "cu_ocr (inch)",
+        "chunk_kind": "ocr"
+      }
+    },
+    {
+      "query_id": "Q05",
+      "user": "u-clerk-us",
+      "expected": [],
+      "retrieved": [
+        "INV-1006",
+        "INV-1006",
+        "PO-5006",
+        "PO-5006",
+        "GRN-7005"
+      ],
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "recall@5": null,
+      "facts_in_context": {},
+      "access_violations": [],
+      "citations_valid": 5,
+      "citations": 5,
+      "citation_issues": [],
+      "top_citation": {
+        "citation_id": "INV-1006#v2/chunk0",
+        "page": 1,
+        "region": null,
+        "region_source": "cu_field_regions (see record fields.*.regions)",
+        "chunk_kind": "extracted_fields"
+      },
+      "no_receipt_ok": true
+    },
+    {
+      "query_id": "Q06",
+      "user": "u-clerk-us",
+      "expected": [],
+      "retrieved": [
+        "INV-1002",
+        "INV-1002",
+        "INV-1001",
+        "INV-1004",
+        "INV-1007"
+      ],
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "recall@5": null,
+      "facts_in_context": {},
+      "access_violations": [],
+      "citations_valid": 5,
+      "citations": 5,
+      "citation_issues": [],
+      "top_citation": {
+        "citation_id": "INV-1002#v3/chunk1",
+        "page": 1,
+        "region": [
+          86.0,
+          148.0,
+          1218.0,
+          1044.0
+        ],
+        "region_source": "cu_ocr (pixel)",
+        "chunk_kind": "ocr"
+      },
+      "denied_ok": true
+    },
+    {
+      "query_id": "Q07",
+      "user": "u-clerk-eu",
+      "expected": [
+        "INV-2001"
+      ],
+      "retrieved": [
+        "INV-2001",
+        "INV-2001",
+        "PO-6001",
+        "GRN-8001",
+        "PO-6001"
+      ],
+      "hit@1": true,
+      "hit@3": true,
+      "hit@5": true,
+      "recall@5": 1.0,
+      "facts_in_context": {
+        "tax": true,
+        "currency": true
+      },
+      "access_violations": [],
+      "citations_valid": 5,
+      "citations": 5,
+      "citation_issues": [],
+      "top_citation": {
+        "citation_id": "INV-2001#v2/chunk1",
+        "page": 1,
+        "region": [
+          0.7581,
+          0.7781,
+          7.4934,
+          5.2908
+        ],
+        "region_source": "cu_ocr (inch)",
+        "chunk_kind": "ocr"
+      }
+    },
+    {
+      "query_id": "Q08",
+      "user": "u-clerk-us",
+      "expected": [
+        "INV-1009",
+        "PO-5009"
+      ],
+      "retrieved": [
+        "INV-1009",
+        "INV-1009",
+        "INV-1009",
+        "INV-1001",
+        "INV-1002"
+      ],
+      "hit@1": true,
+      "hit@3": true,
+      "hit@5": true,
+      "recall@5": 0.5,
+      "facts_in_context": {
+        "unmatched_line": true,
+        "amount": true
+      },
+      "access_violations": [],
+      "citations_valid": 5,
+      "citations": 5,
+      "citation_issues": [],
+      "top_citation": {
+        "citation_id": "INV-1009#v2/chunk0",
+        "page": 1,
+        "region": null,
+        "region_source": "cu_field_regions (see record fields.*.regions)",
+        "chunk_kind": "extracted_fields"
+      }
+    },
+    {
+      "query_id": "Q09",
+      "user": "u-clerk-us",
+      "expected": [
+        "GRN-7010"
+      ],
+      "retrieved": [
+        "GRN-7010",
+        "PO-5010",
+        "GRN-7010",
+        "PACKET-1010#p2",
+        "INV-1010"
+      ],
+      "hit@1": true,
+      "hit@3": true,
+      "hit@5": true,
+      "recall@5": 1.0,
+      "facts_in_context": {
+        "qty_received_SG-01": true
+      },
+      "access_violations": [],
+      "citations_valid": 5,
+      "citations": 5,
+      "citation_issues": [],
+      "top_citation": {
+        "citation_id": "GRN-7010#v2/chunk0",
+        "page": 4,
+        "region": null,
+        "region_source": "cu_field_regions (see record fields.*.regions)",
+        "chunk_kind": "extracted_fields"
+      }
+    },
+    {
+      "query_id": "Q10",
+      "user": "u-clerk-us",
+      "expected": [
+        "GRN-7007"
+      ],
+      "retrieved": [
+        "GRN-7007",
+        "GRN-7007",
+        "INV-1007",
+        "PO-5007",
+        "INV-1007"
+      ],
+      "hit@1": true,
+      "hit@3": true,
+      "hit@5": true,
+      "recall@5": 1.0,
+      "facts_in_context": {},
+      "access_violations": [],
+      "citations_valid": 5,
+      "citations": 5,
+      "citation_issues": [],
+      "top_citation": {
+        "citation_id": "GRN-7007#v2/chunk1",
+        "page": 1,
+        "region": [
+          0,
+          0,
+          648,
+          1211
+        ],
+        "region_source": "model_estimated (pixel)",
+        "chunk_kind": "visual"
+      }
+    },
+    {
+      "query_id": "Q11",
+      "user": "u-clerk-us",
+      "expected": [
+        "INV-1002"
+      ],
+      "retrieved": [
+        "INV-1002",
+        "INV-1002",
+        "INV-1002",
+        "INV-1001",
+        "INV-1001"
+      ],
+      "hit@1": true,
+      "hit@3": true,
+      "hit@5": true,
+      "recall@5": 1.0,
+      "facts_in_context": {
+        "supplier_name": true,
+        "due_date": true
+      },
+      "access_violations": [],
+      "citations_valid": 5,
+      "citations": 5,
+      "citation_issues": [],
+      "top_citation": {
+        "citation_id": "INV-1002#v3/chunk1",
+        "page": 1,
+        "region": [
+          86.0,
+          148.0,
+          1218.0,
+          1044.0
+        ],
+        "region_source": "cu_ocr (pixel)",
+        "chunk_kind": "ocr"
+      }
+    }
+  ]
+}

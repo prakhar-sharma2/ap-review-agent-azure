@@ -1,0 +1,14 @@
+# Sample-data generation
+reportlab>=4.0
+pillow>=10.1
+# Service
+python-dotenv>=1.0
+requests>=2.31
+pydantic>=2.6
+azure-identity>=1.17
+azure-storage-blob>=12.20
+azure-search-documents>=11.6
+openai>=1.60
+pypdfium2>=4.30
+# Evaluation
+azure-ai-evaluation>=1.10

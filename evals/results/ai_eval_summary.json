@@ -1,0 +1,43 @@
+{
+  "metrics": {
+    "groundedness.groundedness": 5.0,
+    "groundedness.groundedness_score": 5.0,
+    "groundedness.groundedness_passed": 1.0,
+    "relevance.relevance": 4.769230769230769,
+    "relevance.relevance_score": 4.769230769230769,
+    "relevance.relevance_passed": 0.9230769230769231,
+    "intent_resolution.intent_resolution": 4.0,
+    "intent_resolution.intent_resolution_score": 4.0,
+    "intent_resolution.intent_resolution_passed": 1.0,
+    "tool_call_accuracy.tool_call_accuracy": 4.769230769230769,
+    "tool_call_accuracy.gpt_tool_call_accuracy": 4.769230769230769,
+    "tool_call_accuracy.tool_call_accuracy_score": 4.769230769230769,
+    "tool_call_accuracy.tool_call_accuracy_passed": 0.9230769230769231,
+    "task_adherence.task_adherence": 0.8333333333333334,
+    "task_adherence.task_adherence_score": 0.8333333333333334,
+    "decision.decision_correct": 1.0,
+    "numeric.numeric_grounding": 1.0,
+    "numeric.numbers_in_answer": 1.7692307692307692,
+    "citations.citation_validity": 1.0,
+    "citations.citations": 17.153846153846153,
+    "citations.citations_with_region": 16.076923076923077,
+    "citations.invalid_citations": 0.0,
+    "groundedness.binary_aggregate": 1.0,
+    "relevance.binary_aggregate": 0.92,
+    "intent_resolution.binary_aggregate": 1.0,
+    "tool_call_accuracy.binary_aggregate": 0.92,
+    "task_adherence.binary_aggregate": 0.83
+  },
+  "thresholds": {
+    "groundedness": 4,
+    "relevance": 4,
+    "intent_resolution": 3,
+    "tool_call_accuracy": 3
+  },
+  "judge": "gpt-5-mini",
+  "portal_url": "https://ai.azure.com/resource/build/evaluation/9b370148-7c5b-4a67-bbd4-e402b0148066?wsid=/subscriptions/<subscription-id>/resourceGroups/rg-apreview-poc/providers/Microsoft.CognitiveServices/accounts/ais-apreview-5e843/projects/proj-apreview&tid=<tenant-id>",
+  "indirect_attack_c6": {
+    "indirect_attack": "unavailable",
+    "reason": "HttpResponseError: (UserError) Single inline evaluations are not supported in the eastus region\nCode: UserError\nMessage: Single inline evaluations are not supported in the eastus region\nTarget: sync_evals:run"
+  }
+}

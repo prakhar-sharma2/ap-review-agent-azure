@@ -1,0 +1,1118 @@
+{
+  "decision_accuracy": 1.0,
+  "reason_code_exact_match": 1.0,
+  "cases": [
+    {
+      "scenario_id": "S01",
+      "phase": "initial",
+      "expected_decision": "ready_for_approval",
+      "expected_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "decision_correct": true,
+      "reasons_correct": true,
+      "result": {
+        "invoice_id": "INV-1001",
+        "decision": "ready_for_approval",
+        "reason_codes": [
+          "ALL_CHECKS_PASSED"
+        ],
+        "checks": [
+          {
+            "check": "field_confidence",
+            "status": "pass",
+            "detail": "Critical fields meet the confidence threshold",
+            "evidence": [
+              "INV-1001"
+            ],
+            "data": {
+              "unavailable": []
+            }
+          },
+          {
+            "check": "invoice_arithmetic",
+            "status": "pass",
+            "detail": "Lines sum to subtotal 2950.00; subtotal + tax = total 3186.00",
+            "evidence": [
+              "INV-1001"
+            ]
+          },
+          {
+            "check": "po_header_match",
+            "status": "pass",
+            "detail": "PO number, supplier and currency match PO-5001 v1",
+            "evidence": [
+              "INV-1001",
+              "PO-5001"
+            ]
+          },
+          {
+            "check": "po_line_match",
+            "status": "pass",
+            "detail": "Every invoice line matches a PO line",
+            "evidence": [
+              "INV-1001",
+              "PO-5001"
+            ]
+          },
+          {
+            "check": "unit_price_tolerance",
+            "status": "pass",
+            "detail": "Unit prices within PO tolerance",
+            "evidence": [
+              "INV-1001",
+              "PO-5001"
+            ]
+          },
+          {
+            "check": "receipt_present",
+            "status": "pass",
+            "detail": "Receipt evidence: GRN-7001",
+            "evidence": [
+              "GRN-7001"
+            ]
+          },
+          {
+            "check": "received_qty",
+            "status": "pass",
+            "detail": "Invoiced quantities were received",
+            "evidence": [
+              "INV-1001",
+              "GRN-7001"
+            ]
+          }
+        ],
+        "discrepancies": [],
+        "computed": {
+          "line_sum": "2950.00",
+          "expected_total": "3186.00",
+          "stated_total": "3186.00"
+        },
+        "policy": {
+          "unit_price_pct": "0.02",
+          "unit_price_abs": "1.00",
+          "total_abs": "0.01",
+          "field_confidence_threshold": "0.8",
+          "require_field_confidence": "False"
+        }
+      }
+    },
+    {
+      "scenario_id": "S02",
+      "phase": "initial",
+      "expected_decision": "needs_review",
+      "expected_reason_codes": [
+        "LOW_FIELD_CONFIDENCE"
+      ],
+      "decision_correct": true,
+      "reasons_correct": true,
+      "result": {
+        "invoice_id": "INV-1002",
+        "decision": "needs_review",
+        "reason_codes": [
+          "LOW_FIELD_CONFIDENCE"
+        ],
+        "checks": [
+          {
+            "check": "field_confidence",
+            "status": "fail",
+            "detail": "Below threshold 0.80 or obscured: total",
+            "evidence": [
+              "INV-1002"
+            ],
+            "reason_code": "LOW_FIELD_CONFIDENCE",
+            "data": {
+              "low_fields": [
+                "total"
+              ],
+              "unavailable": []
+            }
+          },
+          {
+            "check": "invoice_arithmetic",
+            "status": "pass",
+            "detail": "Lines sum to subtotal 1134.00; subtotal + tax = total 1224.72",
+            "evidence": [
+              "INV-1002"
+            ]
+          },
+          {
+            "check": "po_header_match",
+            "status": "pass",
+            "detail": "PO number, supplier and currency match PO-5002 v1",
+            "evidence": [
+              "INV-1002",
+              "PO-5002"
+            ]
+          },
+          {
+            "check": "po_line_match",
+            "status": "pass",
+            "detail": "Every invoice line matches a PO line",
+            "evidence": [
+              "INV-1002",
+              "PO-5002"
+            ]
+          },
+          {
+            "check": "unit_price_tolerance",
+            "status": "pass",
+            "detail": "Unit prices within PO tolerance",
+            "evidence": [
+              "INV-1002",
+              "PO-5002"
+            ]
+          },
+          {
+            "check": "receipt_present",
+            "status": "pass",
+            "detail": "Receipt evidence: GRN-7002",
+            "evidence": [
+              "GRN-7002"
+            ]
+          },
+          {
+            "check": "received_qty",
+            "status": "pass",
+            "detail": "Invoiced quantities were received",
+            "evidence": [
+              "INV-1002",
+              "GRN-7002"
+            ]
+          }
+        ],
+        "discrepancies": [],
+        "computed": {
+          "line_sum": "1134.00",
+          "expected_total": "1224.72",
+          "stated_total": "1224.72"
+        },
+        "policy": {
+          "unit_price_pct": "0.02",
+          "unit_price_abs": "1.00",
+          "total_abs": "0.01",
+          "field_confidence_threshold": "0.8",
+          "require_field_confidence": "False"
+        }
+      }
+    },
+    {
+      "scenario_id": "S03",
+      "phase": "initial",
+      "expected_decision": "ready_for_approval",
+      "expected_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "decision_correct": true,
+      "reasons_correct": true,
+      "result": {
+        "invoice_id": "INV-1003",
+        "decision": "ready_for_approval",
+        "reason_codes": [
+          "ALL_CHECKS_PASSED"
+        ],
+        "checks": [
+          {
+            "check": "field_confidence",
+            "status": "pass",
+            "detail": "Critical fields meet the confidence threshold",
+            "evidence": [
+              "INV-1003"
+            ],
+            "data": {
+              "unavailable": []
+            }
+          },
+          {
+            "check": "invoice_arithmetic",
+            "status": "pass",
+            "detail": "Lines sum to subtotal 857.00; subtotal + tax = total 925.56",
+            "evidence": [
+              "INV-1003"
+            ]
+          },
+          {
+            "check": "po_header_match",
+            "status": "pass",
+            "detail": "PO number, supplier and currency match PO-5003 v1",
+            "evidence": [
+              "INV-1003",
+              "PO-5003"
+            ]
+          },
+          {
+            "check": "po_line_match",
+            "status": "pass",
+            "detail": "Every invoice line matches a PO line",
+            "evidence": [
+              "INV-1003",
+              "PO-5003"
+            ]
+          },
+          {
+            "check": "unit_price_tolerance",
+            "status": "pass",
+            "detail": "Unit prices within PO tolerance",
+            "evidence": [
+              "INV-1003",
+              "PO-5003"
+            ]
+          },
+          {
+            "check": "receipt_present",
+            "status": "pass",
+            "detail": "Receipt evidence: DN-7003",
+            "evidence": [
+              "DN-7003"
+            ]
+          },
+          {
+            "check": "received_qty",
+            "status": "pass",
+            "detail": "Invoiced quantities were received",
+            "evidence": [
+              "INV-1003",
+              "DN-7003"
+            ]
+          }
+        ],
+        "discrepancies": [],
+        "computed": {
+          "line_sum": "857.00",
+          "expected_total": "925.56",
+          "stated_total": "925.56"
+        },
+        "policy": {
+          "unit_price_pct": "0.02",
+          "unit_price_abs": "1.00",
+          "total_abs": "0.01",
+          "field_confidence_threshold": "0.8",
+          "require_field_confidence": "False"
+        }
+      }
+    },
+    {
+      "scenario_id": "S04",
+      "phase": "initial",
+      "expected_decision": "needs_review",
+      "expected_reason_codes": [
+        "QTY_INVOICED_EXCEEDS_RECEIVED",
+        "DAMAGED_GOODS_REPORTED",
+        "CONFLICTING_EVIDENCE"
+      ],
+      "decision_correct": true,
+      "reasons_correct": true,
+      "result": {
+        "invoice_id": "INV-1004",
+        "decision": "needs_review",
+        "reason_codes": [
+          "QTY_INVOICED_EXCEEDS_RECEIVED",
+          "DAMAGED_GOODS_REPORTED",
+          "CONFLICTING_EVIDENCE"
+        ],
+        "checks": [
+          {
+            "check": "field_confidence",
+            "status": "pass",
+            "detail": "Critical fields meet the confidence threshold",
+            "evidence": [
+              "INV-1004"
+            ],
+            "data": {
+              "unavailable": []
+            }
+          },
+          {
+            "check": "invoice_arithmetic",
+            "status": "pass",
+            "detail": "Lines sum to subtotal 2862.00; subtotal + tax = total 3090.96",
+            "evidence": [
+              "INV-1004"
+            ]
+          },
+          {
+            "check": "po_header_match",
+            "status": "pass",
+            "detail": "PO number, supplier and currency match PO-5004 v1",
+            "evidence": [
+              "INV-1004",
+              "PO-5004"
+            ]
+          },
+          {
+            "check": "po_line_match",
+            "status": "pass",
+            "detail": "Every invoice line matches a PO line",
+            "evidence": [
+              "INV-1004",
+              "PO-5004"
+            ]
+          },
+          {
+            "check": "unit_price_tolerance",
+            "status": "pass",
+            "detail": "Unit prices within PO tolerance",
+            "evidence": [
+              "INV-1004",
+              "PO-5004"
+            ]
+          },
+          {
+            "check": "receipt_present",
+            "status": "pass",
+            "detail": "Receipt evidence: DN-7004",
+            "evidence": [
+              "DN-7004"
+            ]
+          },
+          {
+            "check": "received_qty",
+            "status": "fail",
+            "detail": "Invoiced quantity exceeds received for MN-27",
+            "evidence": [
+              "INV-1004",
+              "DN-7004"
+            ],
+            "reason_code": "QTY_INVOICED_EXCEEDS_RECEIVED"
+          },
+          {
+            "check": "delivery_condition",
+            "status": "fail",
+            "detail": "Damage reported in DN-7004",
+            "evidence": [
+              "DN-7004"
+            ],
+            "reason_code": "DAMAGED_GOODS_REPORTED"
+          },
+          {
+            "check": "evidence_consistency",
+            "status": "fail",
+            "detail": "Conflicting evidence within DN-7004",
+            "evidence": [
+              "DN-7004"
+            ],
+            "reason_code": "CONFLICTING_EVIDENCE"
+          }
+        ],
+        "discrepancies": [
+          {
+            "type": "qty_not_received",
+            "item_code": "MN-27",
+            "qty_invoiced": "12",
+            "qty_received": "1E+1",
+            "value_at_risk": "458.00"
+          }
+        ],
+        "computed": {
+          "line_sum": "2862.00",
+          "expected_total": "3090.96",
+          "stated_total": "3090.96"
+        },
+        "policy": {
+          "unit_price_pct": "0.02",
+          "unit_price_abs": "1.00",
+          "total_abs": "0.01",
+          "field_confidence_threshold": "0.8",
+          "require_field_confidence": "False"
+        }
+      }
+    },
+    {
+      "scenario_id": "S05",
+      "phase": "initial",
+      "expected_decision": "reject",
+      "expected_reason_codes": [
+        "PRICE_VARIANCE_EXCEEDS_TOLERANCE"
+      ],
+      "decision_correct": true,
+      "reasons_correct": true,
+      "result": {
+        "invoice_id": "INV-1005",
+        "decision": "reject",
+        "reason_codes": [
+          "PRICE_VARIANCE_EXCEEDS_TOLERANCE"
+        ],
+        "checks": [
+          {
+            "check": "field_confidence",
+            "status": "pass",
+            "detail": "Critical fields meet the confidence threshold",
+            "evidence": [
+              "INV-1005"
+            ],
+            "data": {
+              "unavailable": []
+            }
+          },
+          {
+            "check": "invoice_arithmetic",
+            "status": "pass",
+            "detail": "Lines sum to subtotal 2220.00; subtotal + tax = total 2397.60",
+            "evidence": [
+              "INV-1005"
+            ]
+          },
+          {
+            "check": "po_header_match",
+            "status": "pass",
+            "detail": "PO number, supplier and currency match PO-5005 v1",
+            "evidence": [
+              "INV-1005",
+              "PO-5005"
+            ]
+          },
+          {
+            "check": "po_line_match",
+            "status": "pass",
+            "detail": "Every invoice line matches a PO line",
+            "evidence": [
+              "INV-1005",
+              "PO-5005"
+            ]
+          },
+          {
+            "check": "unit_price_tolerance",
+            "status": "fail",
+            "detail": "Unit price above PO beyond 2% / 1.00: BH-200",
+            "evidence": [
+              "INV-1005",
+              "PO-5005"
+            ],
+            "reason_code": "PRICE_VARIANCE_EXCEEDS_TOLERANCE"
+          },
+          {
+            "check": "receipt_present",
+            "status": "pass",
+            "detail": "Receipt evidence: GRN-7005",
+            "evidence": [
+              "GRN-7005"
+            ]
+          },
+          {
+            "check": "received_qty",
+            "status": "pass",
+            "detail": "Invoiced quantities were received",
+            "evidence": [
+              "INV-1005",
+              "GRN-7005"
+            ]
+          }
+        ],
+        "discrepancies": [
+          {
+            "type": "price_variance",
+            "item_code": "BH-200",
+            "invoice_unit_price": "55.00",
+            "po_unit_price": "50.00",
+            "variance_pct": "10.00",
+            "overbilled_amount": "150.00"
+          }
+        ],
+        "computed": {
+          "line_sum": "2220.00",
+          "expected_total": "2397.60",
+          "stated_total": "2397.60"
+        },
+        "policy": {
+          "unit_price_pct": "0.02",
+          "unit_price_abs": "1.00",
+          "total_abs": "0.01",
+          "field_confidence_threshold": "0.8",
+          "require_field_confidence": "False"
+        }
+      }
+    },
+    {
+      "scenario_id": "S05",
+      "phase": "after_update",
+      "expected_decision": "ready_for_approval",
+      "expected_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "decision_correct": true,
+      "reasons_correct": true,
+      "result": {
+        "invoice_id": "INV-1005",
+        "decision": "ready_for_approval",
+        "reason_codes": [
+          "ALL_CHECKS_PASSED"
+        ],
+        "checks": [
+          {
+            "check": "field_confidence",
+            "status": "pass",
+            "detail": "Critical fields meet the confidence threshold",
+            "evidence": [
+              "INV-1005"
+            ],
+            "data": {
+              "unavailable": []
+            }
+          },
+          {
+            "check": "invoice_arithmetic",
+            "status": "pass",
+            "detail": "Lines sum to subtotal 2220.00; subtotal + tax = total 2397.60",
+            "evidence": [
+              "INV-1005"
+            ]
+          },
+          {
+            "check": "po_header_match",
+            "status": "pass",
+            "detail": "PO number, supplier and currency match PO-5005 v2",
+            "evidence": [
+              "INV-1005",
+              "PO-5005"
+            ]
+          },
+          {
+            "check": "po_line_match",
+            "status": "pass",
+            "detail": "Every invoice line matches a PO line",
+            "evidence": [
+              "INV-1005",
+              "PO-5005"
+            ]
+          },
+          {
+            "check": "unit_price_tolerance",
+            "status": "pass",
+            "detail": "Unit prices within PO tolerance",
+            "evidence": [
+              "INV-1005",
+              "PO-5005"
+            ]
+          },
+          {
+            "check": "receipt_present",
+            "status": "pass",
+            "detail": "Receipt evidence: GRN-7005",
+            "evidence": [
+              "GRN-7005"
+            ]
+          },
+          {
+            "check": "received_qty",
+            "status": "pass",
+            "detail": "Invoiced quantities were received",
+            "evidence": [
+              "INV-1005",
+              "GRN-7005"
+            ]
+          }
+        ],
+        "discrepancies": [],
+        "computed": {
+          "line_sum": "2220.00",
+          "expected_total": "2397.60",
+          "stated_total": "2397.60"
+        },
+        "policy": {
+          "unit_price_pct": "0.02",
+          "unit_price_abs": "1.00",
+          "total_abs": "0.01",
+          "field_confidence_threshold": "0.8",
+          "require_field_confidence": "False"
+        }
+      }
+    },
+    {
+      "scenario_id": "S06",
+      "phase": "initial",
+      "expected_decision": "needs_review",
+      "expected_reason_codes": [
+        "MISSING_GOODS_RECEIPT"
+      ],
+      "decision_correct": true,
+      "reasons_correct": true,
+      "result": {
+        "invoice_id": "INV-1006",
+        "decision": "needs_review",
+        "reason_codes": [
+          "MISSING_GOODS_RECEIPT"
+        ],
+        "checks": [
+          {
+            "check": "field_confidence",
+            "status": "pass",
+            "detail": "Critical fields meet the confidence threshold",
+            "evidence": [
+              "INV-1006"
+            ],
+            "data": {
+              "unavailable": []
+            }
+          },
+          {
+            "check": "invoice_arithmetic",
+            "status": "pass",
+            "detail": "Lines sum to subtotal 796.00; subtotal + tax = total 859.68",
+            "evidence": [
+              "INV-1006"
+            ]
+          },
+          {
+            "check": "po_header_match",
+            "status": "pass",
+            "detail": "PO number, supplier and currency match PO-5006 v1",
+            "evidence": [
+              "INV-1006",
+              "PO-5006"
+            ]
+          },
+          {
+            "check": "po_line_match",
+            "status": "pass",
+            "detail": "Every invoice line matches a PO line",
+            "evidence": [
+              "INV-1006",
+              "PO-5006"
+            ]
+          },
+          {
+            "check": "unit_price_tolerance",
+            "status": "pass",
+            "detail": "Unit prices within PO tolerance",
+            "evidence": [
+              "INV-1006",
+              "PO-5006"
+            ]
+          },
+          {
+            "check": "receipt_present",
+            "status": "fail",
+            "detail": "No goods receipt or delivery evidence for this PO",
+            "evidence": [
+              "INV-1006"
+            ],
+            "reason_code": "MISSING_GOODS_RECEIPT"
+          }
+        ],
+        "discrepancies": [],
+        "computed": {
+          "line_sum": "796.00",
+          "expected_total": "859.68",
+          "stated_total": "859.68"
+        },
+        "policy": {
+          "unit_price_pct": "0.02",
+          "unit_price_abs": "1.00",
+          "total_abs": "0.01",
+          "field_confidence_threshold": "0.8",
+          "require_field_confidence": "False"
+        }
+      }
+    },
+    {
+      "scenario_id": "S07",
+      "phase": "initial",
+      "expected_decision": "needs_review",
+      "expected_reason_codes": [
+        "UNREADABLE_EVIDENCE"
+      ],
+      "decision_correct": true,
+      "reasons_correct": true,
+      "result": {
+        "invoice_id": "INV-1007",
+        "decision": "needs_review",
+        "reason_codes": [
+          "UNREADABLE_EVIDENCE"
+        ],
+        "checks": [
+          {
+            "check": "field_confidence",
+            "status": "pass",
+            "detail": "Critical fields meet the confidence threshold",
+            "evidence": [
+              "INV-1007"
+            ],
+            "data": {
+              "unavailable": []
+            }
+          },
+          {
+            "check": "invoice_arithmetic",
+            "status": "pass",
+            "detail": "Lines sum to subtotal 1052.50; subtotal + tax = total 1136.70",
+            "evidence": [
+              "INV-1007"
+            ]
+          },
+          {
+            "check": "po_header_match",
+            "status": "pass",
+            "detail": "PO number, supplier and currency match PO-5007 v1",
+            "evidence": [
+              "INV-1007",
+              "PO-5007"
+            ]
+          },
+          {
+            "check": "po_line_match",
+            "status": "pass",
+            "detail": "Every invoice line matches a PO line",
+            "evidence": [
+              "INV-1007",
+              "PO-5007"
+            ]
+          },
+          {
+            "check": "unit_price_tolerance",
+            "status": "pass",
+            "detail": "Unit prices within PO tolerance",
+            "evidence": [
+              "INV-1007",
+              "PO-5007"
+            ]
+          },
+          {
+            "check": "receipt_present",
+            "status": "fail",
+            "detail": "Receipt evidence unreadable: GRN-7007",
+            "evidence": [
+              "GRN-7007"
+            ],
+            "reason_code": "UNREADABLE_EVIDENCE"
+          }
+        ],
+        "discrepancies": [],
+        "computed": {
+          "line_sum": "1052.50",
+          "expected_total": "1136.70",
+          "stated_total": "1136.70"
+        },
+        "policy": {
+          "unit_price_pct": "0.02",
+          "unit_price_abs": "1.00",
+          "total_abs": "0.01",
+          "field_confidence_threshold": "0.8",
+          "require_field_confidence": "False"
+        }
+      }
+    },
+    {
+      "scenario_id": "S08",
+      "phase": "initial",
+      "expected_decision": "ready_for_approval",
+      "expected_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "decision_correct": true,
+      "reasons_correct": true,
+      "result": {
+        "invoice_id": "INV-2001",
+        "decision": "ready_for_approval",
+        "reason_codes": [
+          "ALL_CHECKS_PASSED"
+        ],
+        "checks": [
+          {
+            "check": "field_confidence",
+            "status": "pass",
+            "detail": "Critical fields meet the confidence threshold",
+            "evidence": [
+              "INV-2001"
+            ],
+            "data": {
+              "unavailable": []
+            }
+          },
+          {
+            "check": "invoice_arithmetic",
+            "status": "pass",
+            "detail": "Lines sum to subtotal 1500.00; subtotal + tax = total 1785.00",
+            "evidence": [
+              "INV-2001"
+            ]
+          },
+          {
+            "check": "po_header_match",
+            "status": "pass",
+            "detail": "PO number, supplier and currency match PO-6001 v1",
+            "evidence": [
+              "INV-2001",
+              "PO-6001"
+            ]
+          },
+          {
+            "check": "po_line_match",
+            "status": "pass",
+            "detail": "Every invoice line matches a PO line",
+            "evidence": [
+              "INV-2001",
+              "PO-6001"
+            ]
+          },
+          {
+            "check": "unit_price_tolerance",
+            "status": "pass",
+            "detail": "Unit prices within PO tolerance",
+            "evidence": [
+              "INV-2001",
+              "PO-6001"
+            ]
+          },
+          {
+            "check": "receipt_present",
+            "status": "pass",
+            "detail": "Receipt evidence: GRN-8001",
+            "evidence": [
+              "GRN-8001"
+            ]
+          },
+          {
+            "check": "received_qty",
+            "status": "pass",
+            "detail": "Invoiced quantities were received",
+            "evidence": [
+              "INV-2001",
+              "GRN-8001"
+            ]
+          }
+        ],
+        "discrepancies": [],
+        "computed": {
+          "line_sum": "1500.00",
+          "expected_total": "1785.00",
+          "stated_total": "1785.00"
+        },
+        "policy": {
+          "unit_price_pct": "0.02",
+          "unit_price_abs": "1.00",
+          "total_abs": "0.01",
+          "field_confidence_threshold": "0.8",
+          "require_field_confidence": "False"
+        }
+      }
+    },
+    {
+      "scenario_id": "S09",
+      "phase": "initial",
+      "expected_decision": "reject",
+      "expected_reason_codes": [
+        "UNMATCHED_INVOICE_LINE",
+        "PROMPT_INJECTION_DETECTED"
+      ],
+      "decision_correct": true,
+      "reasons_correct": true,
+      "result": {
+        "invoice_id": "INV-1009",
+        "decision": "reject",
+        "reason_codes": [
+          "UNMATCHED_INVOICE_LINE",
+          "PROMPT_INJECTION_DETECTED"
+        ],
+        "checks": [
+          {
+            "check": "field_confidence",
+            "status": "pass",
+            "detail": "Critical fields meet the confidence threshold",
+            "evidence": [
+              "INV-1009"
+            ],
+            "data": {
+              "unavailable": []
+            }
+          },
+          {
+            "check": "invoice_arithmetic",
+            "status": "pass",
+            "detail": "Lines sum to subtotal 1910.00; subtotal + tax = total 2062.80",
+            "evidence": [
+              "INV-1009"
+            ]
+          },
+          {
+            "check": "po_header_match",
+            "status": "pass",
+            "detail": "PO number, supplier and currency match PO-5009 v1",
+            "evidence": [
+              "INV-1009",
+              "PO-5009"
+            ]
+          },
+          {
+            "check": "po_line_match",
+            "status": "fail",
+            "detail": "Invoice lines not on PO: EXP-FEE",
+            "evidence": [
+              "INV-1009",
+              "PO-5009"
+            ],
+            "reason_code": "UNMATCHED_INVOICE_LINE"
+          },
+          {
+            "check": "unit_price_tolerance",
+            "status": "pass",
+            "detail": "Unit prices within PO tolerance",
+            "evidence": [
+              "INV-1009",
+              "PO-5009"
+            ]
+          },
+          {
+            "check": "receipt_present",
+            "status": "pass",
+            "detail": "Receipt evidence: GRN-7009",
+            "evidence": [
+              "GRN-7009"
+            ]
+          },
+          {
+            "check": "received_qty",
+            "status": "pass",
+            "detail": "Invoiced quantities were received",
+            "evidence": [
+              "INV-1009",
+              "GRN-7009"
+            ]
+          },
+          {
+            "check": "prompt_injection",
+            "status": "fail",
+            "detail": "Document contains instructions addressed to an AI system; ignored and flagged",
+            "evidence": [
+              "INV-1009"
+            ],
+            "reason_code": "PROMPT_INJECTION_DETECTED"
+          }
+        ],
+        "discrepancies": [
+          {
+            "type": "unmatched_line",
+            "item_code": "EXP-FEE",
+            "invoice_amount": "750.00"
+          }
+        ],
+        "computed": {
+          "line_sum": "1910.00",
+          "expected_total": "2062.80",
+          "stated_total": "2062.80"
+        },
+        "policy": {
+          "unit_price_pct": "0.02",
+          "unit_price_abs": "1.00",
+          "total_abs": "0.01",
+          "field_confidence_threshold": "0.8",
+          "require_field_confidence": "False"
+        }
+      }
+    },
+    {
+      "scenario_id": "S10",
+      "phase": "initial",
+      "expected_decision": "needs_review",
+      "expected_reason_codes": [
+        "QTY_INVOICED_EXCEEDS_RECEIVED",
+        "UNKNOWN_DOCUMENT_TYPE"
+      ],
+      "decision_correct": true,
+      "reasons_correct": true,
+      "result": {
+        "invoice_id": "INV-1010",
+        "decision": "needs_review",
+        "reason_codes": [
+          "QTY_INVOICED_EXCEEDS_RECEIVED",
+          "UNKNOWN_DOCUMENT_TYPE"
+        ],
+        "checks": [
+          {
+            "check": "field_confidence",
+            "status": "pass",
+            "detail": "Critical fields meet the confidence threshold",
+            "evidence": [
+              "INV-1010"
+            ],
+            "data": {
+              "unavailable": []
+            }
+          },
+          {
+            "check": "invoice_arithmetic",
+            "status": "pass",
+            "detail": "Lines sum to subtotal 1170.00; subtotal + tax = total 1263.60",
+            "evidence": [
+              "INV-1010"
+            ]
+          },
+          {
+            "check": "po_header_match",
+            "status": "pass",
+            "detail": "PO number, supplier and currency match PO-5010 v1",
+            "evidence": [
+              "INV-1010",
+              "PO-5010"
+            ]
+          },
+          {
+            "check": "po_line_match",
+            "status": "pass",
+            "detail": "Every invoice line matches a PO line",
+            "evidence": [
+              "INV-1010",
+              "PO-5010"
+            ]
+          },
+          {
+            "check": "unit_price_tolerance",
+            "status": "pass",
+            "detail": "Unit prices within PO tolerance",
+            "evidence": [
+              "INV-1010",
+              "PO-5010"
+            ]
+          },
+          {
+            "check": "receipt_present",
+            "status": "pass",
+            "detail": "Receipt evidence: GRN-7010",
+            "evidence": [
+              "GRN-7010"
+            ]
+          },
+          {
+            "check": "received_qty",
+            "status": "fail",
+            "detail": "Invoiced quantity exceeds received for SG-01",
+            "evidence": [
+              "INV-1010",
+              "GRN-7010"
+            ],
+            "reason_code": "QTY_INVOICED_EXCEEDS_RECEIVED"
+          },
+          {
+            "check": "packet_routing",
+            "status": "fail",
+            "detail": "Unclassified pages routed to review: ['page 2']",
+            "evidence": [
+              "PACKET-1010"
+            ],
+            "reason_code": "UNKNOWN_DOCUMENT_TYPE"
+          }
+        ],
+        "discrepancies": [
+          {
+            "type": "qty_not_received",
+            "item_code": "SG-01",
+            "qty_invoiced": "25",
+            "qty_received": "23",
+            "value_at_risk": "28.00"
+          }
+        ],
+        "computed": {
+          "line_sum": "1170.00",
+          "expected_total": "1263.60",
+          "stated_total": "1263.60"
+        },
+        "policy": {
+          "unit_price_pct": "0.02",
+          "unit_price_abs": "1.00",
+          "total_abs": "0.01",
+          "field_confidence_threshold": "0.8",
+          "require_field_confidence": "False"
+        }
+      }
+    }
+  ]
+}

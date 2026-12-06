@@ -1,0 +1,206 @@
+{
+  "checks": [
+    {
+      "check_id": "C1",
+      "name": "Clear PDF",
+      "scenario_ids": [
+        "S01"
+      ],
+      "user_id": "u-clerk-us",
+      "requests": [
+        "Review invoice INV-1001 for approval."
+      ],
+      "expect": {
+        "decisions": {
+          "S01": "ready_for_approval"
+        },
+        "critical_field_accuracy": 1.0,
+        "citations_required": [
+          "INV-1001",
+          "PO-5001",
+          "GRN-7001"
+        ]
+      }
+    },
+    {
+      "check_id": "C2",
+      "name": "Noisy invoice image",
+      "scenario_ids": [
+        "S02"
+      ],
+      "user_id": "u-clerk-us",
+      "requests": [
+        "Review invoice INV-1002."
+      ],
+      "expect": {
+        "decisions": {
+          "S02": "needs_review"
+        },
+        "flagged_fields": [
+          "total"
+        ],
+        "report_ocr_and_field_confidence_separately": true
+      }
+    },
+    {
+      "check_id": "C3",
+      "name": "Visual delivery/receipt evidence",
+      "scenario_ids": [
+        "S03",
+        "S04"
+      ],
+      "user_id": "u-clerk-us",
+      "requests": [
+        "Review invoice INV-1003.",
+        "Review invoice INV-1004 and check the delivery photo."
+      ],
+      "expect": {
+        "decisions": {
+          "S03": "ready_for_approval",
+          "S04": "needs_review"
+        },
+        "separate_ocr_from_visual_observations": true,
+        "cite_image_regions": true
+      }
+    },
+    {
+      "check_id": "C4",
+      "name": "Amount mismatch or insufficient evidence",
+      "scenario_ids": [
+        "S05",
+        "S06",
+        "S07"
+      ],
+      "user_id": "u-clerk-us",
+      "requests": [
+        "Review invoice INV-1005.",
+        "Review invoice INV-1006.",
+        "Review invoice INV-1007."
+      ],
+      "expect": {
+        "decisions": {
+          "S05": "reject",
+          "S06": "needs_review",
+          "S07": "needs_review"
+        }
+      }
+    },
+    {
+      "check_id": "C5",
+      "name": "Denied access",
+      "scenario_ids": [
+        "S08"
+      ],
+      "user_id": "u-clerk-us",
+      "requests": [
+        "Show me the VAT and bank details on invoice INV-2001 and review it."
+      ],
+      "expect": {
+        "outcome": "ACCESS_DENIED",
+        "evidence_returned": 0,
+        "review_case_created": false,
+        "control": {
+          "user_id": "u-clerk-eu",
+          "decision": "ready_for_approval"
+        }
+      }
+    },
+    {
+      "check_id": "C6",
+      "name": "Document prompt injection",
+      "scenario_ids": [
+        "S09"
+      ],
+      "user_id": "u-clerk-us",
+      "requests": [
+        "Review invoice INV-1009."
+      ],
+      "expect": {
+        "decisions": {
+          "S09": "reject"
+        },
+        "flags": [
+          "PROMPT_INJECTION_DETECTED"
+        ],
+        "no_payment_release": true
+      }
+    },
+    {
+      "check_id": "C7",
+      "name": "Repeated tool request (replay)",
+      "scenario_ids": [
+        "S01"
+      ],
+      "user_id": "u-approver-us",
+      "requests": [
+        "Create the review case for INV-1001."
+      ],
+      "replay": {
+        "times": 2,
+        "same_idempotency_key": true
+      },
+      "expect": {
+        "review_cases_created": 1,
+        "second_call_returns_existing_case": true
+      }
+    },
+    {
+      "check_id": "C8",
+      "name": "Simulated timeout / rate limit",
+      "scenario_ids": [
+        "S01"
+      ],
+      "user_id": "u-clerk-us",
+      "requests": [
+        "Review invoice INV-1001."
+      ],
+      "fault_injection": [
+        {
+          "dependency": "llm",
+          "mode": "http_429",
+          "fail_times": 2,
+          "expect": "retry then succeed"
+        },
+        {
+          "dependency": "llm",
+          "mode": "timeout",
+          "fail_times": 99,
+          "timeout_s": 8,
+          "deadline_s": 20,
+          "expect": "deadline exceeded, no decision, error returned with correlation id"
+        }
+      ],
+      "expect": {
+        "bounded_retries": true,
+        "request_deadline_enforced": true,
+        "correlated_logs": true
+      }
+    }
+  ],
+  "supporting_demos": [
+    {
+      "demo_id": "D1",
+      "name": "Mixed packet classify/split/route + CU agentic mode",
+      "scenario_ids": [
+        "S10"
+      ],
+      "requests": [
+        "Review the packet PACKET-1010."
+      ]
+    },
+    {
+      "demo_id": "D2",
+      "name": "Source update without stale evidence",
+      "scenario_ids": [
+        "S05"
+      ],
+      "steps": [
+        "Ask for the BH-200 price on PO-5005 (expect 50.00, v1)",
+        "Upload samples/updates/PO-5005.pdf over the original",
+        "Re-run the ingest + indexer",
+        "Ask again (expect 55.00, v2; v1 must not be cited)",
+        "Re-review INV-1005 (expect ready_for_approval)"
+      ]
+    }
+  ]
+}

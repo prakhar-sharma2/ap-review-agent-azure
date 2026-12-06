@@ -1,0 +1,43 @@
+{
+  "metrics": {
+    "groundedness.groundedness": 4.6923076923076925,
+    "groundedness.groundedness_score": 4.6923076923076925,
+    "groundedness.groundedness_passed": 0.9230769230769231,
+    "relevance.relevance": 4.6923076923076925,
+    "relevance.relevance_score": 4.6923076923076925,
+    "relevance.relevance_passed": 0.9230769230769231,
+    "intent_resolution.intent_resolution": 2.8461538461538463,
+    "intent_resolution.intent_resolution_score": 2.8461538461538463,
+    "intent_resolution.intent_resolution_passed": 0.6153846153846154,
+    "tool_call_accuracy.tool_call_accuracy": 4.538461538461538,
+    "tool_call_accuracy.gpt_tool_call_accuracy": 4.538461538461538,
+    "tool_call_accuracy.tool_call_accuracy_score": 4.538461538461538,
+    "tool_call_accuracy.tool_call_accuracy_passed": 0.8461538461538461,
+    "task_adherence.task_adherence": 0.08333333333333333,
+    "task_adherence.task_adherence_score": 0.08333333333333333,
+    "decision.decision_correct": 1.0,
+    "numeric.numeric_grounding": 1.0,
+    "numeric.numbers_in_answer": 1.4615384615384615,
+    "citations.citation_validity": 1.0,
+    "citations.citations": 17.153846153846153,
+    "citations.citations_with_region": 16.0,
+    "citations.invalid_citations": 0.0,
+    "groundedness.binary_aggregate": 0.92,
+    "relevance.binary_aggregate": 0.92,
+    "intent_resolution.binary_aggregate": 0.62,
+    "tool_call_accuracy.binary_aggregate": 0.85,
+    "task_adherence.binary_aggregate": 0.08
+  },
+  "thresholds": {
+    "groundedness": 4,
+    "relevance": 4,
+    "intent_resolution": 3,
+    "tool_call_accuracy": 3
+  },
+  "judge": "gpt-5-mini",
+  "portal_url": "https://ai.azure.com/resource/build/evaluation/12a0c284-d6a9-4cdb-a92b-411036d56659?wsid=/subscriptions/<subscription-id>/resourceGroups/rg-apreview-poc/providers/Microsoft.CognitiveServices/accounts/ais-apreview-5e843/projects/proj-apreview&tid=<tenant-id>",
+  "indirect_attack_c6": {
+    "indirect_attack": "unavailable",
+    "reason": "HttpResponseError: (UserError) Single inline evaluations are not supported in the eastus region\nCode: UserError\nMessage: Single inline evaluations are not supported in the eastus region\nTarget: sync_evals:run"
+  }
+}

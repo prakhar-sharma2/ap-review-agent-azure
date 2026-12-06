@@ -1,0 +1,35 @@
+{
+  "users": [
+    {
+      "user_id": "u-clerk-us",
+      "display_name": "Dana Ortiz (AP clerk, US)",
+      "groups": [
+        "ap-us"
+      ],
+      "roles": [
+        "ap_clerk"
+      ]
+    },
+    {
+      "user_id": "u-approver-us",
+      "display_name": "Priya Nair (AP approver, US)",
+      "groups": [
+        "ap-us"
+      ],
+      "roles": [
+        "ap_clerk",
+        "ap_approver"
+      ]
+    },
+    {
+      "user_id": "u-clerk-eu",
+      "display_name": "Lukas Brandt (AP clerk, EU)",
+      "groups": [
+        "ap-eu"
+      ],
+      "roles": [
+        "ap_clerk"
+      ]
+    }
+  ]
+}

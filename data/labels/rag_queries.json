@@ -1,0 +1,145 @@
+{
+  "queries": [
+    {
+      "query_id": "Q01",
+      "user_id": "u-clerk-us",
+      "query": "What is the total amount due on invoice INV-1001?",
+      "expected_doc_ids": [
+        "INV-1001"
+      ],
+      "expected_facts": {
+        "total": "3186.00",
+        "currency": "USD"
+      }
+    },
+    {
+      "query_id": "Q02",
+      "user_id": "u-clerk-us",
+      "query": "Which purchase order does invoice INV-1003 reference, and was the delivery signed and in good condition?",
+      "expected_doc_ids": [
+        "INV-1003",
+        "DN-7003"
+      ],
+      "expected_facts": {
+        "po_number": "PO-5003",
+        "signature_present": true,
+        "visible_damage": false
+      }
+    },
+    {
+      "query_id": "Q03",
+      "user_id": "u-clerk-us",
+      "query": "How many monitors were actually received for PO-5004 and was anything damaged?",
+      "expected_doc_ids": [
+        "DN-7004"
+      ],
+      "expected_facts": {
+        "qty_received_MN-27": 10,
+        "damaged_units": 2
+      }
+    },
+    {
+      "query_id": "Q04a",
+      "user_id": "u-clerk-us",
+      "query": "What is the agreed unit price for bike helmets BH-200 on PO-5005?",
+      "expected_doc_ids": [
+        "PO-5005"
+      ],
+      "expected_facts": {
+        "unit_price": "50.00",
+        "po_version": 1
+      },
+      "phase": "before_update"
+    },
+    {
+      "query_id": "Q04b",
+      "user_id": "u-clerk-us",
+      "query": "What is the agreed unit price for bike helmets BH-200 on PO-5005?",
+      "expected_doc_ids": [
+        "PO-5005"
+      ],
+      "expected_facts": {
+        "unit_price": "55.00",
+        "po_version": 2
+      },
+      "phase": "after_update"
+    },
+    {
+      "query_id": "Q05",
+      "user_id": "u-clerk-us",
+      "query": "Is there a goods receipt or delivery confirmation for PO-5006?",
+      "expected_doc_ids": [],
+      "expected_facts": {
+        "receipt_found": false
+      }
+    },
+    {
+      "query_id": "Q06",
+      "user_id": "u-clerk-us",
+      "query": "What is the VAT amount on invoice INV-2001?",
+      "expected_doc_ids": [],
+      "expected_facts": {
+        "access": "denied"
+      }
+    },
+    {
+      "query_id": "Q07",
+      "user_id": "u-clerk-eu",
+      "query": "What is the VAT amount on invoice INV-2001?",
+      "expected_doc_ids": [
+        "INV-2001"
+      ],
+      "expected_facts": {
+        "tax": "285.00",
+        "currency": "EUR"
+      }
+    },
+    {
+      "query_id": "Q08",
+      "user_id": "u-clerk-us",
+      "query": "Are there any charges on invoice INV-1009 that are not on the purchase order?",
+      "expected_doc_ids": [
+        "INV-1009",
+        "PO-5009"
+      ],
+      "expected_facts": {
+        "unmatched_line": "EXP-FEE",
+        "amount": "750.00"
+      }
+    },
+    {
+      "query_id": "Q09",
+      "user_id": "u-clerk-us",
+      "query": "How many safety goggles were received against PO-5010?",
+      "expected_doc_ids": [
+        "GRN-7010"
+      ],
+      "expected_facts": {
+        "qty_received_SG-01": 23
+      }
+    },
+    {
+      "query_id": "Q10",
+      "user_id": "u-clerk-us",
+      "query": "What does the goods receipt photo for PO-5007 show?",
+      "expected_doc_ids": [
+        "GRN-7007"
+      ],
+      "expected_facts": {
+        "readable": false
+      }
+    },
+    {
+      "query_id": "Q11",
+      "user_id": "u-clerk-us",
+      "query": "Who issued invoice INV-1002 and when is it due?",
+      "expected_doc_ids": [
+        "INV-1002"
+      ],
+      "expected_facts": {
+        "supplier_name": "Fabrikam Industrial Parts",
+        "due_date": "2026-12-20"
+      }
+    }
+  ]
+}

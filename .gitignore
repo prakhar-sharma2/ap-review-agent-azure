@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+# Local runtime state: CU/vision cache, extracted mirror, SQLite (cases/audit), logs
+runs/
+*.db
+*.log
+# Regenerable evaluation intermediate (large)
+evals/results/ai_eval_input.jsonl

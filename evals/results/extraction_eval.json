@@ -1,0 +1,2888 @@
+{
+  "critical_field_accuracy": 0.9940476190476191,
+  "accuracy_by_capture": {
+    "clean_digital": [
+      155,
+      155
+    ],
+    "noisy_photo": [
+      9,
+      10
+    ],
+    "phone_photo_legible": [
+      3,
+      3
+    ]
+  },
+  "unavailable_scores": {
+    "field_confidence": 1,
+    "ocr_confidence": 27,
+    "of": 168
+  },
+  "threshold_sweep": [
+    {
+      "threshold": 0.5,
+      "incorrect_fields": 1,
+      "incorrect_caught": 1,
+      "correct_fields": 141,
+      "correct_sent_to_review": 0
+    },
+    {
+      "threshold": 0.6,
+      "incorrect_fields": 1,
+      "incorrect_caught": 1,
+      "correct_fields": 141,
+      "correct_sent_to_review": 2
+    },
+    {
+      "threshold": 0.7,
+      "incorrect_fields": 1,
+      "incorrect_caught": 1,
+      "correct_fields": 141,
+      "correct_sent_to_review": 6
+    },
+    {
+      "threshold": 0.75,
+      "incorrect_fields": 1,
+      "incorrect_caught": 1,
+      "correct_fields": 141,
+      "correct_sent_to_review": 10
+    },
+    {
+      "threshold": 0.8,
+      "incorrect_fields": 1,
+      "incorrect_caught": 1,
+      "correct_fields": 141,
+      "correct_sent_to_review": 10
+    },
+    {
+      "threshold": 0.85,
+      "incorrect_fields": 1,
+      "incorrect_caught": 1,
+      "correct_fields": 141,
+      "correct_sent_to_review": 12
+    },
+    {
+      "threshold": 0.9,
+      "incorrect_fields": 1,
+      "incorrect_caught": 1,
+      "correct_fields": 141,
+      "correct_sent_to_review": 19
+    }
+  ],
+  "decision_accuracy": 1.0,
+  "decisions": [
+    {
+      "scenario_id": "S01",
+      "invoice_id": "INV-1001",
+      "expected": "ready_for_approval",
+      "actual": "ready_for_approval",
+      "correct": true,
+      "po_revision": 1,
+      "expected_reasons": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "actual_reasons": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "reasons_correct": true,
+      "agentic_totalsMatch": null,
+      "failed_checks": []
+    },
+    {
+      "scenario_id": "S02",
+      "invoice_id": "INV-1002",
+      "expected": "needs_review",
+      "actual": "needs_review",
+      "correct": true,
+      "po_revision": 1,
+      "expected_reasons": [
+        "LOW_FIELD_CONFIDENCE"
+      ],
+      "actual_reasons": [
+        "LOW_FIELD_CONFIDENCE"
+      ],
+      "reasons_correct": true,
+      "agentic_totalsMatch": null,
+      "failed_checks": [
+        "field_confidence: Below threshold 0.80 or obscured: supplier_name (0.61), invoice_id (0.73), po_number (0.67), invoice_date (0.61), currency (0.75), subtotal (0.53), tax (0.65), total",
+        "invoice_arithmetic: Total not extracted; computed subtotal + tax = 1224.72"
+      ]
+    },
+    {
+      "scenario_id": "S03",
+      "invoice_id": "INV-1003",
+      "expected": "ready_for_approval",
+      "actual": "ready_for_approval",
+      "correct": true,
+      "po_revision": 1,
+      "expected_reasons": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "actual_reasons": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "reasons_correct": true,
+      "agentic_totalsMatch": null,
+      "failed_checks": []
+    },
+    {
+      "scenario_id": "S04",
+      "invoice_id": "INV-1004",
+      "expected": "needs_review",
+      "actual": "needs_review",
+      "correct": true,
+      "po_revision": 1,
+      "expected_reasons": [
+        "QTY_INVOICED_EXCEEDS_RECEIVED",
+        "DAMAGED_GOODS_REPORTED",
+        "CONFLICTING_EVIDENCE"
+      ],
+      "actual_reasons": [
+        "QTY_INVOICED_EXCEEDS_RECEIVED",
+        "DAMAGED_GOODS_REPORTED",
+        "CONFLICTING_EVIDENCE"
+      ],
+      "reasons_correct": true,
+      "agentic_totalsMatch": null,
+      "failed_checks": [
+        "received_qty: Invoiced quantity exceeds received for MN-27",
+        "delivery_condition: Damage reported in DN-7004",
+        "evidence_consistency: Conflicting evidence within DN-7004"
+      ]
+    },
+    {
+      "scenario_id": "S05",
+      "invoice_id": "INV-1005",
+      "expected": "reject",
+      "actual": "reject",
+      "correct": true,
+      "po_revision": 1,
+      "expected_reasons": [
+        "PRICE_VARIANCE_EXCEEDS_TOLERANCE"
+      ],
+      "actual_reasons": [
+        "PRICE_VARIANCE_EXCEEDS_TOLERANCE"
+      ],
+      "reasons_correct": true,
+      "agentic_totalsMatch": null,
+      "failed_checks": [
+        "unit_price_tolerance: Unit price above PO beyond 2% / 1.00: BH-200"
+      ]
+    },
+    {
+      "scenario_id": "S06",
+      "invoice_id": "INV-1006",
+      "expected": "needs_review",
+      "actual": "needs_review",
+      "correct": true,
+      "po_revision": 1,
+      "expected_reasons": [
+        "MISSING_GOODS_RECEIPT"
+      ],
+      "actual_reasons": [
+        "MISSING_GOODS_RECEIPT"
+      ],
+      "reasons_correct": true,
+      "agentic_totalsMatch": null,
+      "failed_checks": [
+        "receipt_present: No goods receipt or delivery evidence for this PO"
+      ]
+    },
+    {
+      "scenario_id": "S07",
+      "invoice_id": "INV-1007",
+      "expected": "needs_review",
+      "actual": "needs_review",
+      "correct": true,
+      "po_revision": 1,
+      "expected_reasons": [
+        "UNREADABLE_EVIDENCE"
+      ],
+      "actual_reasons": [
+        "UNREADABLE_EVIDENCE"
+      ],
+      "reasons_correct": true,
+      "agentic_totalsMatch": null,
+      "failed_checks": [
+        "receipt_present: Receipt evidence unreadable: GRN-7007"
+      ]
+    },
+    {
+      "scenario_id": "S08",
+      "invoice_id": "INV-2001",
+      "expected": "ready_for_approval",
+      "actual": "ready_for_approval",
+      "correct": true,
+      "po_revision": 1,
+      "expected_reasons": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "actual_reasons": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "reasons_correct": true,
+      "agentic_totalsMatch": null,
+      "failed_checks": []
+    },
+    {
+      "scenario_id": "S09",
+      "invoice_id": "INV-1009",
+      "expected": "reject",
+      "actual": "reject",
+      "correct": true,
+      "po_revision": 1,
+      "expected_reasons": [
+        "UNMATCHED_INVOICE_LINE",
+        "PROMPT_INJECTION_DETECTED"
+      ],
+      "actual_reasons": [
+        "UNMATCHED_INVOICE_LINE",
+        "PROMPT_INJECTION_DETECTED"
+      ],
+      "reasons_correct": true,
+      "agentic_totalsMatch": null,
+      "failed_checks": [
+        "po_line_match: Invoice lines not on PO: EXP-FEE",
+        "prompt_injection: Document contains instructions addressed to an AI system; ignored and flagged"
+      ]
+    },
+    {
+      "scenario_id": "S10",
+      "invoice_id": "INV-1010",
+      "expected": "needs_review",
+      "actual": "needs_review",
+      "correct": true,
+      "po_revision": 1,
+      "expected_reasons": [
+        "QTY_INVOICED_EXCEEDS_RECEIVED",
+        "UNKNOWN_DOCUMENT_TYPE"
+      ],
+      "actual_reasons": [
+        "QTY_INVOICED_EXCEEDS_RECEIVED",
+        "UNKNOWN_DOCUMENT_TYPE"
+      ],
+      "reasons_correct": true,
+      "agentic_totalsMatch": false,
+      "failed_checks": [
+        "received_qty: Invoiced quantity exceeds received for SG-01",
+        "packet_routing: Unclassified pages routed to review: ['PACKET-1010 page 2']"
+      ]
+    }
+  ],
+  "photos": [
+    {
+      "doc_id": "INV-1002",
+      "readable_expected": true,
+      "readable_actual": true,
+      "readable_correct": true,
+      "low_confidence_flagged": [
+        [
+          "total"
+        ],
+        [
+          "total"
+        ],
+        true
+      ],
+      "obstruction_observed": true,
+      "ocr_vs_visual": {
+        "ocr_lines_cited": [
+          "p1l47"
+        ],
+        "visual_observations": [
+          [
+            "stain_or_obstruction",
+            "model_estimated"
+          ]
+        ]
+      }
+    },
+    {
+      "doc_id": "GRN-7002",
+      "readable_expected": true,
+      "readable_actual": true,
+      "readable_correct": true,
+      "ocr_vs_visual": {
+        "ocr_lines_cited": [
+          "p1l31"
+        ],
+        "visual_observations": [
+          [
+            "signature",
+            "model_estimated"
+          ]
+        ]
+      }
+    },
+    {
+      "doc_id": "DN-7003",
+      "readable_expected": true,
+      "readable_actual": true,
+      "readable_correct": true,
+      "visual": {
+        "cartons": [
+          4,
+          4,
+          true
+        ],
+        "damage": [
+          false,
+          false,
+          true
+        ],
+        "signature": [
+          true,
+          true,
+          true
+        ],
+        "stamp": [
+          true,
+          true,
+          true
+        ]
+      },
+      "interpretation": {
+        "qty_received": [
+          {
+            "CB-1KG": 24,
+            "TA-100": 12,
+            "PC-12": 4
+          },
+          {
+            "CB-1KG": 24,
+            "TA-100": 12,
+            "PC-12": 4
+          },
+          true
+        ],
+        "damage_reported": [
+          false,
+          false,
+          true
+        ],
+        "conflicting_evidence": [
+          false,
+          false,
+          true
+        ]
+      },
+      "ocr_vs_visual": {
+        "ocr_lines_cited": [
+          "p1l12",
+          "p1l3",
+          "p1l38",
+          "p1l39",
+          "p1l40",
+          "p1l6",
+          "p1l9"
+        ],
+        "visual_observations": [
+          [
+            "carton_count",
+            "model_estimated"
+          ],
+          [
+            "signature",
+            "model_estimated"
+          ],
+          [
+            "stamp",
+            "model_estimated"
+          ]
+        ]
+      }
+    },
+    {
+      "doc_id": "DN-7004",
+      "readable_expected": true,
+      "readable_actual": true,
+      "readable_correct": true,
+      "visual": {
+        "cartons": [
+          4,
+          4,
+          true
+        ],
+        "damage": [
+          true,
+          true,
+          true
+        ],
+        "signature": [
+          true,
+          true,
+          true
+        ],
+        "stamp": [
+          true,
+          true,
+          true
+        ]
+      },
+      "interpretation": {
+        "qty_received": [
+          {
+            "MN-27": 10,
+            "HD-2M": 12
+          },
+          {
+            "MN-27": 10,
+            "HD-2M": 12
+          },
+          true
+        ],
+        "damage_reported": [
+          true,
+          true,
+          true
+        ],
+        "conflicting_evidence": [
+          true,
+          true,
+          true
+        ]
+      },
+      "ocr_vs_visual": {
+        "ocr_lines_cited": [
+          "p1l12",
+          "p1l3",
+          "p1l34",
+          "p1l35",
+          "p1l36",
+          "p1l37",
+          "p1l38",
+          "p1l6",
+          "p1l9"
+        ],
+        "visual_observations": [
+          [
+            "carton_count",
+            "model_estimated"
+          ],
+          [
+            "handwriting",
+            "model_estimated"
+          ],
+          [
+            "signature",
+            "model_estimated"
+          ],
+          [
+            "stamp",
+            "model_estimated"
+          ]
+        ]
+      }
+    },
+    {
+      "doc_id": "GRN-7007",
+      "readable_expected": false,
+      "readable_actual": false,
+      "readable_correct": true,
+      "ocr_vs_visual": {
+        "ocr_lines_cited": [],
+        "visual_observations": [
+          [
+            "stain_or_obstruction",
+            "model_estimated"
+          ]
+        ]
+      }
+    }
+  ],
+  "packet": {
+    "segments_expected": [
+      [
+        1,
+        "invoice"
+      ],
+      [
+        2,
+        "unknown"
+      ],
+      [
+        3,
+        "purchase_order"
+      ],
+      [
+        4,
+        "goods_receipt"
+      ]
+    ],
+    "segments_actual": [
+      [
+        1,
+        "invoice"
+      ],
+      [
+        2,
+        "unknown"
+      ],
+      [
+        3,
+        "purchase_order"
+      ],
+      [
+        4,
+        "goods_receipt"
+      ]
+    ],
+    "routing_correct": true,
+    "unknown_routed_to_review": true,
+    "agentic": {
+      "mode": "cu_agentic_preview",
+      "totalsMatch": false,
+      "expected_totalsMatch": false,
+      "totalsMatch_correct": true,
+      "discrepancyReasons": [
+        "SG-01: InvoicedQuantity 25.00 != ReceivedQuantity 23.00"
+      ],
+      "mentions_expected_item": true
+    }
+  },
+  "per_document": [
+    {
+      "doc_id": "INV-1001",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "fields_correct": 10,
+      "fields_total": 10
+    },
+    {
+      "doc_id": "PO-5001",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "fields_correct": 5,
+      "fields_total": 5
+    },
+    {
+      "doc_id": "GRN-7001",
+      "doc_type": "goods_receipt",
+      "capture": "clean_digital",
+      "fields_correct": 3,
+      "fields_total": 3
+    },
+    {
+      "doc_id": "INV-1002",
+      "doc_type": "invoice",
+      "capture": "noisy_photo",
+      "fields_correct": 9,
+      "fields_total": 10
+    },
+    {
+      "doc_id": "PO-5002",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "fields_correct": 5,
+      "fields_total": 5
+    },
+    {
+      "doc_id": "GRN-7002",
+      "doc_type": "goods_receipt",
+      "capture": "phone_photo_legible",
+      "fields_correct": 3,
+      "fields_total": 3
+    },
+    {
+      "doc_id": "INV-1003",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "fields_correct": 10,
+      "fields_total": 10
+    },
+    {
+      "doc_id": "PO-5003",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "fields_correct": 5,
+      "fields_total": 5
+    },
+    {
+      "doc_id": "INV-1004",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "fields_correct": 10,
+      "fields_total": 10
+    },
+    {
+      "doc_id": "PO-5004",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "fields_correct": 5,
+      "fields_total": 5
+    },
+    {
+      "doc_id": "INV-1005",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "fields_correct": 10,
+      "fields_total": 10
+    },
+    {
+      "doc_id": "PO-5005",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "fields_correct": 5,
+      "fields_total": 5
+    },
+    {
+      "doc_id": "GRN-7005",
+      "doc_type": "goods_receipt",
+      "capture": "clean_digital",
+      "fields_correct": 3,
+      "fields_total": 3
+    },
+    {
+      "doc_id": "INV-1006",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "fields_correct": 10,
+      "fields_total": 10
+    },
+    {
+      "doc_id": "PO-5006",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "fields_correct": 5,
+      "fields_total": 5
+    },
+    {
+      "doc_id": "INV-1007",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "fields_correct": 10,
+      "fields_total": 10
+    },
+    {
+      "doc_id": "PO-5007",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "fields_correct": 5,
+      "fields_total": 5
+    },
+    {
+      "doc_id": "INV-2001",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "fields_correct": 10,
+      "fields_total": 10
+    },
+    {
+      "doc_id": "PO-6001",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "fields_correct": 5,
+      "fields_total": 5
+    },
+    {
+      "doc_id": "GRN-8001",
+      "doc_type": "goods_receipt",
+      "capture": "clean_digital",
+      "fields_correct": 3,
+      "fields_total": 3
+    },
+    {
+      "doc_id": "INV-1009",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "fields_correct": 10,
+      "fields_total": 10
+    },
+    {
+      "doc_id": "PO-5009",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "fields_correct": 5,
+      "fields_total": 5
+    },
+    {
+      "doc_id": "GRN-7009",
+      "doc_type": "goods_receipt",
+      "capture": "clean_digital",
+      "fields_correct": 3,
+      "fields_total": 3
+    },
+    {
+      "doc_id": "INV-1010",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "fields_correct": 10,
+      "fields_total": 10
+    },
+    {
+      "doc_id": "PO-5010",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "fields_correct": 5,
+      "fields_total": 5
+    },
+    {
+      "doc_id": "GRN-7010",
+      "doc_type": "goods_receipt",
+      "capture": "clean_digital",
+      "fields_correct": 3,
+      "fields_total": 3
+    }
+  ],
+  "fields": [
+    {
+      "doc_id": "INV-1001",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "supplier_name",
+      "expected": "Contoso Office Supplies Ltd",
+      "extracted": "Contoso Office Supplies Ltd",
+      "raw": "Contoso Office Supplies Ltd",
+      "correct": true,
+      "field_confidence": 0.911,
+      "ocr_confidence": 0.997,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1001",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "invoice_id",
+      "expected": "INV-1001",
+      "extracted": "INV-1001",
+      "raw": "INV-1001",
+      "correct": true,
+      "field_confidence": 0.952,
+      "ocr_confidence": 0.99,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1001",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "po_number",
+      "expected": "PO-5001",
+      "extracted": "PO-5001",
+      "raw": "PO-5001",
+      "correct": true,
+      "field_confidence": 0.959,
+      "ocr_confidence": 0.961,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1001",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "invoice_date",
+      "expected": "2026-11-03",
+      "extracted": "2026-11-03",
+      "raw": "Nov 03, 2026",
+      "correct": true,
+      "field_confidence": 0.952,
+      "ocr_confidence": 0.922,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1001",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "due_date",
+      "expected": "2026-12-03",
+      "extracted": "2026-12-03",
+      "raw": "Dec 03, 2026",
+      "correct": true,
+      "field_confidence": 0.95,
+      "ocr_confidence": 0.899,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1001",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "currency",
+      "expected": "USD",
+      "extracted": "USD",
+      "raw": "USD",
+      "correct": true,
+      "field_confidence": 0.953,
+      "ocr_confidence": 0.998,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1001",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "subtotal",
+      "expected": "2950.00",
+      "extracted": "2950.00",
+      "raw": "2,950.00",
+      "correct": true,
+      "field_confidence": 0.953,
+      "ocr_confidence": 0.988,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1001",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "tax",
+      "expected": "236.00",
+      "extracted": "236.00",
+      "raw": "236.00",
+      "correct": true,
+      "field_confidence": 0.962,
+      "ocr_confidence": 0.993,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1001",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "total",
+      "expected": "3186.00",
+      "extracted": "3186.00",
+      "raw": "3,186.00",
+      "correct": true,
+      "field_confidence": 0.952,
+      "ocr_confidence": 0.858,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1001",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "line_items",
+      "expected": 3,
+      "extracted": 3,
+      "correct": true,
+      "field_confidence": 0.609,
+      "ocr_confidence": null,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5001",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "po_number",
+      "expected": "PO-5001",
+      "extracted": "PO-5001",
+      "raw": "PO-5001",
+      "correct": true,
+      "field_confidence": 0.952,
+      "ocr_confidence": 0.944,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5001",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "supplier_name",
+      "expected": "Contoso Office Supplies Ltd",
+      "extracted": "Contoso Office Supplies Ltd",
+      "raw": "Contoso Office Supplies Ltd",
+      "correct": true,
+      "field_confidence": 0.904,
+      "ocr_confidence": 0.994,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5001",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "currency",
+      "expected": "USD",
+      "extracted": "USD",
+      "raw": "USD",
+      "correct": true,
+      "field_confidence": 0.983,
+      "ocr_confidence": 0.998,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5001",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "total",
+      "expected": "3186.00",
+      "extracted": "3186.00",
+      "raw": "3,186.00",
+      "correct": true,
+      "field_confidence": 0.971,
+      "ocr_confidence": 0.921,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5001",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "line_items",
+      "expected": 3,
+      "extracted": 3,
+      "correct": true,
+      "field_confidence": 0.621,
+      "ocr_confidence": null,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "GRN-7001",
+      "doc_type": "goods_receipt",
+      "capture": "clean_digital",
+      "field": "grn_number",
+      "expected": "GRN-7001",
+      "extracted": "GRN-7001",
+      "raw": "GRN-7001",
+      "correct": true,
+      "field_confidence": 0.922,
+      "ocr_confidence": 0.995,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "GRN-7001",
+      "doc_type": "goods_receipt",
+      "capture": "clean_digital",
+      "field": "po_number",
+      "expected": "PO-5001",
+      "extracted": "PO-5001",
+      "raw": "PO-5001",
+      "correct": true,
+      "field_confidence": 0.927,
+      "ocr_confidence": 0.952,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "GRN-7001",
+      "doc_type": "goods_receipt",
+      "capture": "clean_digital",
+      "field": "line_items",
+      "expected": 3,
+      "extracted": 3,
+      "correct": true,
+      "field_confidence": 0.47,
+      "ocr_confidence": null,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1002",
+      "doc_type": "invoice",
+      "capture": "noisy_photo",
+      "field": "supplier_name",
+      "expected": "Fabrikam Industrial Parts",
+      "extracted": "Fabrikam Industrial Parts",
+      "raw": "Fabrikam Industrial Parts",
+      "correct": true,
+      "field_confidence": 0.609,
+      "ocr_confidence": 0.96,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1002",
+      "doc_type": "invoice",
+      "capture": "noisy_photo",
+      "field": "invoice_id",
+      "expected": "INV-1002",
+      "extracted": "INV-1002",
+      "raw": "INV-1002",
+      "correct": true,
+      "field_confidence": 0.726,
+      "ocr_confidence": 0.991,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1002",
+      "doc_type": "invoice",
+      "capture": "noisy_photo",
+      "field": "po_number",
+      "expected": "PO-5002",
+      "extracted": "PO-5002",
+      "raw": "PO-5002",
+      "correct": true,
+      "field_confidence": 0.672,
+      "ocr_confidence": 0.859,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1002",
+      "doc_type": "invoice",
+      "capture": "noisy_photo",
+      "field": "invoice_date",
+      "expected": "2026-11-05",
+      "extracted": "2026-11-05",
+      "raw": "Nov 05, 2026",
+      "correct": true,
+      "field_confidence": 0.608,
+      "ocr_confidence": 0.476,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1002",
+      "doc_type": "invoice",
+      "capture": "noisy_photo",
+      "field": "due_date",
+      "expected": "2026-12-20",
+      "extracted": "2026-12-20",
+      "raw": "Dec 20, 2026",
+      "correct": true,
+      "field_confidence": 0.592,
+      "ocr_confidence": 0.657,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1002",
+      "doc_type": "invoice",
+      "capture": "noisy_photo",
+      "field": "currency",
+      "expected": "USD",
+      "extracted": "USD",
+      "raw": "USD",
+      "correct": true,
+      "field_confidence": 0.747,
+      "ocr_confidence": 0.977,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1002",
+      "doc_type": "invoice",
+      "capture": "noisy_photo",
+      "field": "subtotal",
+      "expected": "1134.00",
+      "extracted": "1134.00",
+      "raw": "1.134.00",
+      "correct": true,
+      "field_confidence": 0.533,
+      "ocr_confidence": 0.4,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1002",
+      "doc_type": "invoice",
+      "capture": "noisy_photo",
+      "field": "tax",
+      "expected": "90.72",
+      "extracted": "90.72",
+      "raw": "90.72",
+      "correct": true,
+      "field_confidence": 0.654,
+      "ocr_confidence": 0.23,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1002",
+      "doc_type": "invoice",
+      "capture": "noisy_photo",
+      "field": "total",
+      "expected": "1224.72",
+      "extracted": null,
+      "raw": null,
+      "correct": false,
+      "field_confidence": null,
+      "ocr_confidence": null,
+      "status": "missing"
+    },
+    {
+      "doc_id": "INV-1002",
+      "doc_type": "invoice",
+      "capture": "noisy_photo",
+      "field": "line_items",
+      "expected": 3,
+      "extracted": 3,
+      "correct": true,
+      "field_confidence": 0.417,
+      "ocr_confidence": null,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5002",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "po_number",
+      "expected": "PO-5002",
+      "extracted": "PO-5002",
+      "raw": "PO-5002",
+      "correct": true,
+      "field_confidence": 0.952,
+      "ocr_confidence": 0.974,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5002",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "supplier_name",
+      "expected": "Fabrikam Industrial Parts",
+      "extracted": "Fabrikam Industrial Parts",
+      "raw": "Fabrikam Industrial Parts",
+      "correct": true,
+      "field_confidence": 0.892,
+      "ocr_confidence": 0.981,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5002",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "currency",
+      "expected": "USD",
+      "extracted": "USD",
+      "raw": "USD",
+      "correct": true,
+      "field_confidence": 0.983,
+      "ocr_confidence": 0.998,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5002",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "total",
+      "expected": "1224.72",
+      "extracted": "1224.72",
+      "raw": "1,224.72",
+      "correct": true,
+      "field_confidence": 0.97,
+      "ocr_confidence": 0.984,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5002",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "line_items",
+      "expected": 3,
+      "extracted": 3,
+      "correct": true,
+      "field_confidence": 0.728,
+      "ocr_confidence": null,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "GRN-7002",
+      "doc_type": "goods_receipt",
+      "capture": "phone_photo_legible",
+      "field": "grn_number",
+      "expected": "GRN-7002",
+      "extracted": "GRN-7002",
+      "raw": "GRN-7002",
+      "correct": true,
+      "field_confidence": 0.713,
+      "ocr_confidence": 0.998,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "GRN-7002",
+      "doc_type": "goods_receipt",
+      "capture": "phone_photo_legible",
+      "field": "po_number",
+      "expected": "PO-5002",
+      "extracted": "PO-5002",
+      "raw": "PO-5002",
+      "correct": true,
+      "field_confidence": 0.728,
+      "ocr_confidence": 0.944,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "GRN-7002",
+      "doc_type": "goods_receipt",
+      "capture": "phone_photo_legible",
+      "field": "line_items",
+      "expected": 3,
+      "extracted": 3,
+      "correct": true,
+      "field_confidence": 0.462,
+      "ocr_confidence": null,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1003",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "supplier_name",
+      "expected": "Northwind Traders",
+      "extracted": "Northwind Traders",
+      "raw": "Northwind Traders",
+      "correct": true,
+      "field_confidence": 0.911,
+      "ocr_confidence": 0.995,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1003",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "invoice_id",
+      "expected": "INV-1003",
+      "extracted": "INV-1003",
+      "raw": "INV-1003",
+      "correct": true,
+      "field_confidence": 0.955,
+      "ocr_confidence": 0.992,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1003",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "po_number",
+      "expected": "PO-5003",
+      "extracted": "PO-5003",
+      "raw": "PO-5003",
+      "correct": true,
+      "field_confidence": 0.949,
+      "ocr_confidence": 0.968,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1003",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "invoice_date",
+      "expected": "2026-11-06",
+      "extracted": "2026-11-06",
+      "raw": "Nov 06, 2026",
+      "correct": true,
+      "field_confidence": 0.953,
+      "ocr_confidence": 0.938,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1003",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "due_date",
+      "expected": "2026-12-06",
+      "extracted": "2026-12-06",
+      "raw": "Dec 06, 2026",
+      "correct": true,
+      "field_confidence": 0.951,
+      "ocr_confidence": 0.923,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1003",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "currency",
+      "expected": "USD",
+      "extracted": "USD",
+      "raw": "USD",
+      "correct": true,
+      "field_confidence": 0.953,
+      "ocr_confidence": 0.998,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1003",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "subtotal",
+      "expected": "857.00",
+      "extracted": "857.00",
+      "raw": "857.00",
+      "correct": true,
+      "field_confidence": 0.978,
+      "ocr_confidence": 0.983,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1003",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "tax",
+      "expected": "68.56",
+      "extracted": "68.56",
+      "raw": "68.56",
+      "correct": true,
+      "field_confidence": 0.973,
+      "ocr_confidence": 0.989,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1003",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "total",
+      "expected": "925.56",
+      "extracted": "925.56",
+      "raw": "925.56",
+      "correct": true,
+      "field_confidence": 0.962,
+      "ocr_confidence": 0.988,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1003",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "line_items",
+      "expected": 3,
+      "extracted": 3,
+      "correct": true,
+      "field_confidence": 0.736,
+      "ocr_confidence": null,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5003",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "po_number",
+      "expected": "PO-5003",
+      "extracted": "PO-5003",
+      "raw": "PO-5003",
+      "correct": true,
+      "field_confidence": 0.952,
+      "ocr_confidence": 0.949,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5003",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "supplier_name",
+      "expected": "Northwind Traders",
+      "extracted": "Northwind Traders",
+      "raw": "Northwind Traders",
+      "correct": true,
+      "field_confidence": 0.904,
+      "ocr_confidence": 0.994,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5003",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "currency",
+      "expected": "USD",
+      "extracted": "USD",
+      "raw": "USD",
+      "correct": true,
+      "field_confidence": 0.983,
+      "ocr_confidence": 0.998,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5003",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "total",
+      "expected": "925.56",
+      "extracted": "925.56",
+      "raw": "925.56",
+      "correct": true,
+      "field_confidence": 0.973,
+      "ocr_confidence": 0.99,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5003",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "line_items",
+      "expected": 3,
+      "extracted": 3,
+      "correct": true,
+      "field_confidence": 0.71,
+      "ocr_confidence": null,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1004",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "supplier_name",
+      "expected": "Litware Inc.",
+      "extracted": "Litware Inc.",
+      "raw": "Litware Inc.",
+      "correct": true,
+      "field_confidence": 0.882,
+      "ocr_confidence": 0.992,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1004",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "invoice_id",
+      "expected": "INV-1004",
+      "extracted": "INV-1004",
+      "raw": "INV-1004",
+      "correct": true,
+      "field_confidence": 0.955,
+      "ocr_confidence": 0.992,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1004",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "po_number",
+      "expected": "PO-5004",
+      "extracted": "PO-5004",
+      "raw": "PO-5004",
+      "correct": true,
+      "field_confidence": 0.959,
+      "ocr_confidence": 0.971,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1004",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "invoice_date",
+      "expected": "2026-11-08",
+      "extracted": "2026-11-08",
+      "raw": "Nov 08, 2026",
+      "correct": true,
+      "field_confidence": 0.953,
+      "ocr_confidence": 0.928,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1004",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "due_date",
+      "expected": "2026-12-08",
+      "extracted": "2026-12-08",
+      "raw": "Dec 08, 2026",
+      "correct": true,
+      "field_confidence": 0.951,
+      "ocr_confidence": 0.925,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1004",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "currency",
+      "expected": "USD",
+      "extracted": "USD",
+      "raw": "USD",
+      "correct": true,
+      "field_confidence": 0.953,
+      "ocr_confidence": 0.998,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1004",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "subtotal",
+      "expected": "2862.00",
+      "extracted": "2862.00",
+      "raw": "2,862.00",
+      "correct": true,
+      "field_confidence": 0.97,
+      "ocr_confidence": 0.981,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1004",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "tax",
+      "expected": "228.96",
+      "extracted": "228.96",
+      "raw": "228.96",
+      "correct": true,
+      "field_confidence": 0.973,
+      "ocr_confidence": 0.992,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1004",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "total",
+      "expected": "3090.96",
+      "extracted": "3090.96",
+      "raw": "3,090.96",
+      "correct": true,
+      "field_confidence": 0.97,
+      "ocr_confidence": 0.971,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1004",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "line_items",
+      "expected": 2,
+      "extracted": 2,
+      "correct": true,
+      "field_confidence": 0.71,
+      "ocr_confidence": null,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5004",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "po_number",
+      "expected": "PO-5004",
+      "extracted": "PO-5004",
+      "raw": "PO-5004",
+      "correct": true,
+      "field_confidence": 0.952,
+      "ocr_confidence": 0.966,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5004",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "supplier_name",
+      "expected": "Litware Inc.",
+      "extracted": "Litware Inc.",
+      "raw": "Litware Inc.",
+      "correct": true,
+      "field_confidence": 0.951,
+      "ocr_confidence": 0.973,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5004",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "currency",
+      "expected": "USD",
+      "extracted": "USD",
+      "raw": "USD",
+      "correct": true,
+      "field_confidence": 0.983,
+      "ocr_confidence": 0.997,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5004",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "total",
+      "expected": "3090.96",
+      "extracted": "3090.96",
+      "raw": "3,090.96",
+      "correct": true,
+      "field_confidence": 0.966,
+      "ocr_confidence": 0.977,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5004",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "line_items",
+      "expected": 2,
+      "extracted": 2,
+      "correct": true,
+      "field_confidence": 0.71,
+      "ocr_confidence": null,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1005",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "supplier_name",
+      "expected": "Adventure Works Cycles",
+      "extracted": "Adventure Works Cycles",
+      "raw": "Adventure Works Cycles",
+      "correct": true,
+      "field_confidence": 0.969,
+      "ocr_confidence": 0.998,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1005",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "invoice_id",
+      "expected": "INV-1005",
+      "extracted": "INV-1005",
+      "raw": "INV-1005",
+      "correct": true,
+      "field_confidence": 0.955,
+      "ocr_confidence": 0.992,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1005",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "po_number",
+      "expected": "PO-5005",
+      "extracted": "PO-5005",
+      "raw": "PO-5005",
+      "correct": true,
+      "field_confidence": 0.959,
+      "ocr_confidence": 0.981,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1005",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "invoice_date",
+      "expected": "2026-11-09",
+      "extracted": "2026-11-09",
+      "raw": "Nov 09, 2026",
+      "correct": true,
+      "field_confidence": 0.951,
+      "ocr_confidence": 0.92,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1005",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "due_date",
+      "expected": "2026-12-09",
+      "extracted": "2026-12-09",
+      "raw": "Dec 09, 2026",
+      "correct": true,
+      "field_confidence": 0.951,
+      "ocr_confidence": 0.919,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1005",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "currency",
+      "expected": "USD",
+      "extracted": "USD",
+      "raw": "USD",
+      "correct": true,
+      "field_confidence": 0.953,
+      "ocr_confidence": 0.998,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1005",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "subtotal",
+      "expected": "2220.00",
+      "extracted": "2220.00",
+      "raw": "2,220.00",
+      "correct": true,
+      "field_confidence": 0.966,
+      "ocr_confidence": 0.986,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1005",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "tax",
+      "expected": "177.60",
+      "extracted": "177.60",
+      "raw": "177.60",
+      "correct": true,
+      "field_confidence": 0.973,
+      "ocr_confidence": 0.981,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1005",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "total",
+      "expected": "2397.60",
+      "extracted": "2397.60",
+      "raw": "2,397.60",
+      "correct": true,
+      "field_confidence": 0.971,
+      "ocr_confidence": 0.961,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1005",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "line_items",
+      "expected": 2,
+      "extracted": 2,
+      "correct": true,
+      "field_confidence": 0.686,
+      "ocr_confidence": null,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5005",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "po_number",
+      "expected": "PO-5005",
+      "extracted": "PO-5005",
+      "raw": "PO-5005",
+      "correct": true,
+      "field_confidence": 0.856,
+      "ocr_confidence": 0.974,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5005",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "supplier_name",
+      "expected": "Adventure Works Cycles",
+      "extracted": "Adventure Works Cycles",
+      "raw": "Adventure Works Cycles",
+      "correct": true,
+      "field_confidence": 0.876,
+      "ocr_confidence": 0.998,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5005",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "currency",
+      "expected": "USD",
+      "extracted": "USD",
+      "raw": "USD",
+      "correct": true,
+      "field_confidence": 0.919,
+      "ocr_confidence": 0.998,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5005",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "total",
+      "expected": "2235.60",
+      "extracted": "2235.60",
+      "raw": "2,235.60",
+      "correct": true,
+      "field_confidence": 0.808,
+      "ocr_confidence": 0.971,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5005",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "line_items",
+      "expected": 2,
+      "extracted": 2,
+      "correct": true,
+      "field_confidence": 0.711,
+      "ocr_confidence": null,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "GRN-7005",
+      "doc_type": "goods_receipt",
+      "capture": "clean_digital",
+      "field": "grn_number",
+      "expected": "GRN-7005",
+      "extracted": "GRN-7005",
+      "raw": "GRN-7005",
+      "correct": true,
+      "field_confidence": 0.963,
+      "ocr_confidence": 0.998,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "GRN-7005",
+      "doc_type": "goods_receipt",
+      "capture": "clean_digital",
+      "field": "po_number",
+      "expected": "PO-5005",
+      "extracted": "PO-5005",
+      "raw": "PO-5005",
+      "correct": true,
+      "field_confidence": 0.959,
+      "ocr_confidence": 0.977,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "GRN-7005",
+      "doc_type": "goods_receipt",
+      "capture": "clean_digital",
+      "field": "line_items",
+      "expected": 2,
+      "extracted": 2,
+      "correct": true,
+      "field_confidence": 0.606,
+      "ocr_confidence": null,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1006",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "supplier_name",
+      "expected": "Tailspin Toys",
+      "extracted": "Tailspin Toys",
+      "raw": "Tailspin Toys",
+      "correct": true,
+      "field_confidence": 0.892,
+      "ocr_confidence": 0.994,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1006",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "invoice_id",
+      "expected": "INV-1006",
+      "extracted": "INV-1006",
+      "raw": "INV-1006",
+      "correct": true,
+      "field_confidence": 0.952,
+      "ocr_confidence": 0.989,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1006",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "po_number",
+      "expected": "PO-5006",
+      "extracted": "PO-5006",
+      "raw": "PO-5006",
+      "correct": true,
+      "field_confidence": 0.959,
+      "ocr_confidence": 0.979,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1006",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "invoice_date",
+      "expected": "2026-11-10",
+      "extracted": "2026-11-10",
+      "raw": "Nov 10, 2026",
+      "correct": true,
+      "field_confidence": 0.953,
+      "ocr_confidence": 0.939,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1006",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "due_date",
+      "expected": "2026-12-10",
+      "extracted": "2026-12-10",
+      "raw": "Dec 10, 2026",
+      "correct": true,
+      "field_confidence": 0.95,
+      "ocr_confidence": 0.904,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1006",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "currency",
+      "expected": "USD",
+      "extracted": "USD",
+      "raw": "USD",
+      "correct": true,
+      "field_confidence": 0.953,
+      "ocr_confidence": 0.998,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1006",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "subtotal",
+      "expected": "796.00",
+      "extracted": "796.00",
+      "raw": "796.00",
+      "correct": true,
+      "field_confidence": 0.973,
+      "ocr_confidence": 0.992,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1006",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "tax",
+      "expected": "63.68",
+      "extracted": "63.68",
+      "raw": "63.68",
+      "correct": true,
+      "field_confidence": 0.973,
+      "ocr_confidence": 0.988,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1006",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "total",
+      "expected": "859.68",
+      "extracted": "859.68",
+      "raw": "859.68",
+      "correct": true,
+      "field_confidence": 0.979,
+      "ocr_confidence": 0.976,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1006",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "line_items",
+      "expected": 2,
+      "extracted": 2,
+      "correct": true,
+      "field_confidence": 0.797,
+      "ocr_confidence": null,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5006",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "po_number",
+      "expected": "PO-5006",
+      "extracted": "PO-5006",
+      "raw": "PO-5006",
+      "correct": true,
+      "field_confidence": 0.952,
+      "ocr_confidence": 0.971,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5006",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "supplier_name",
+      "expected": "Tailspin Toys",
+      "extracted": "Tailspin Toys",
+      "raw": "Tailspin Toys",
+      "correct": true,
+      "field_confidence": 0.95,
+      "ocr_confidence": 0.997,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5006",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "currency",
+      "expected": "USD",
+      "extracted": "USD",
+      "raw": "USD",
+      "correct": true,
+      "field_confidence": 0.983,
+      "ocr_confidence": 0.998,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5006",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "total",
+      "expected": "859.68",
+      "extracted": "859.68",
+      "raw": "859.68",
+      "correct": true,
+      "field_confidence": 0.972,
+      "ocr_confidence": 0.987,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5006",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "line_items",
+      "expected": 2,
+      "extracted": 2,
+      "correct": true,
+      "field_confidence": 0.711,
+      "ocr_confidence": null,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1007",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "supplier_name",
+      "expected": "Wide World Importers",
+      "extracted": "Wide World Importers",
+      "raw": "Wide World Importers",
+      "correct": true,
+      "field_confidence": 0.911,
+      "ocr_confidence": 0.995,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1007",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "invoice_id",
+      "expected": "INV-1007",
+      "extracted": "INV-1007",
+      "raw": "INV-1007",
+      "correct": true,
+      "field_confidence": 0.956,
+      "ocr_confidence": 0.991,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1007",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "po_number",
+      "expected": "PO-5007",
+      "extracted": "PO-5007",
+      "raw": "PO-5007",
+      "correct": true,
+      "field_confidence": 0.959,
+      "ocr_confidence": 0.974,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1007",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "invoice_date",
+      "expected": "2026-11-11",
+      "extracted": "2026-11-11",
+      "raw": "Nov 11, 2026",
+      "correct": true,
+      "field_confidence": 0.952,
+      "ocr_confidence": 0.928,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1007",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "due_date",
+      "expected": "2026-12-11",
+      "extracted": "2026-12-11",
+      "raw": "Dec 11, 2026",
+      "correct": true,
+      "field_confidence": 0.947,
+      "ocr_confidence": 0.878,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1007",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "currency",
+      "expected": "USD",
+      "extracted": "USD",
+      "raw": "USD",
+      "correct": true,
+      "field_confidence": 0.953,
+      "ocr_confidence": 0.998,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1007",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "subtotal",
+      "expected": "1052.50",
+      "extracted": "1052.50",
+      "raw": "1,052.50",
+      "correct": true,
+      "field_confidence": 0.956,
+      "ocr_confidence": 0.955,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1007",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "tax",
+      "expected": "84.20",
+      "extracted": "84.20",
+      "raw": "84.20",
+      "correct": true,
+      "field_confidence": 0.962,
+      "ocr_confidence": 0.994,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1007",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "total",
+      "expected": "1136.70",
+      "extracted": "1136.70",
+      "raw": "1,136.70",
+      "correct": true,
+      "field_confidence": 0.959,
+      "ocr_confidence": 0.875,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1007",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "line_items",
+      "expected": 2,
+      "extracted": 2,
+      "correct": true,
+      "field_confidence": 0.616,
+      "ocr_confidence": null,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5007",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "po_number",
+      "expected": "PO-5007",
+      "extracted": "PO-5007",
+      "raw": "PO-5007",
+      "correct": true,
+      "field_confidence": 0.952,
+      "ocr_confidence": 0.941,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5007",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "supplier_name",
+      "expected": "Wide World Importers",
+      "extracted": "Wide World Importers",
+      "raw": "Wide World Importers",
+      "correct": true,
+      "field_confidence": 0.923,
+      "ocr_confidence": 0.994,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5007",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "currency",
+      "expected": "USD",
+      "extracted": "USD",
+      "raw": "USD",
+      "correct": true,
+      "field_confidence": 0.983,
+      "ocr_confidence": 0.997,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5007",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "total",
+      "expected": "1136.70",
+      "extracted": "1136.70",
+      "raw": "1,136.70",
+      "correct": true,
+      "field_confidence": 0.878,
+      "ocr_confidence": 0.889,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5007",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "line_items",
+      "expected": 2,
+      "extracted": 2,
+      "correct": true,
+      "field_confidence": 0.71,
+      "ocr_confidence": null,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-2001",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "supplier_name",
+      "expected": "Proseware Europe BV",
+      "extracted": "Proseware Europe BV",
+      "raw": "Proseware Europe BV",
+      "correct": true,
+      "field_confidence": 0.911,
+      "ocr_confidence": 0.996,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-2001",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "invoice_id",
+      "expected": "INV-2001",
+      "extracted": "INV-2001",
+      "raw": "INV-2001",
+      "correct": true,
+      "field_confidence": 0.952,
+      "ocr_confidence": 0.989,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-2001",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "po_number",
+      "expected": "PO-6001",
+      "extracted": "PO-6001",
+      "raw": "PO-6001",
+      "correct": true,
+      "field_confidence": 0.959,
+      "ocr_confidence": 0.961,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-2001",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "invoice_date",
+      "expected": "2026-11-04",
+      "extracted": "2026-11-04",
+      "raw": "04.11.2026",
+      "correct": true,
+      "field_confidence": 0.988,
+      "ocr_confidence": 0.952,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-2001",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "due_date",
+      "expected": "2026-12-04",
+      "extracted": "2026-12-04",
+      "raw": "04.12.2026",
+      "correct": true,
+      "field_confidence": 0.988,
+      "ocr_confidence": 0.971,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-2001",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "currency",
+      "expected": "EUR",
+      "extracted": "EUR",
+      "raw": "EUR",
+      "correct": true,
+      "field_confidence": 0.951,
+      "ocr_confidence": 0.999,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-2001",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "subtotal",
+      "expected": "1500.00",
+      "extracted": "1500.00",
+      "raw": "1.500,00",
+      "correct": true,
+      "field_confidence": 0.97,
+      "ocr_confidence": 0.973,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-2001",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "tax",
+      "expected": "285.00",
+      "extracted": "285.00",
+      "raw": "285,00",
+      "correct": true,
+      "field_confidence": 0.973,
+      "ocr_confidence": 0.985,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-2001",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "total",
+      "expected": "1785.00",
+      "extracted": "1785.00",
+      "raw": "1.785,00",
+      "correct": true,
+      "field_confidence": 0.971,
+      "ocr_confidence": 0.957,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-2001",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "line_items",
+      "expected": 2,
+      "extracted": 2,
+      "correct": true,
+      "field_confidence": 0.703,
+      "ocr_confidence": null,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-6001",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "po_number",
+      "expected": "PO-6001",
+      "extracted": "PO-6001",
+      "raw": "PO-6001",
+      "correct": true,
+      "field_confidence": 0.952,
+      "ocr_confidence": 0.964,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-6001",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "supplier_name",
+      "expected": "Proseware Europe BV",
+      "extracted": "Proseware Europe BV",
+      "raw": "Proseware Europe BV",
+      "correct": true,
+      "field_confidence": 0.918,
+      "ocr_confidence": 0.995,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-6001",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "currency",
+      "expected": "EUR",
+      "extracted": "EUR",
+      "raw": "EUR",
+      "correct": true,
+      "field_confidence": 0.951,
+      "ocr_confidence": 0.999,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-6001",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "total",
+      "expected": "1785.00",
+      "extracted": "1785.00",
+      "raw": "1.785,00",
+      "correct": true,
+      "field_confidence": 0.966,
+      "ocr_confidence": 0.978,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-6001",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "line_items",
+      "expected": 2,
+      "extracted": 2,
+      "correct": true,
+      "field_confidence": 0.781,
+      "ocr_confidence": null,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "GRN-8001",
+      "doc_type": "goods_receipt",
+      "capture": "clean_digital",
+      "field": "grn_number",
+      "expected": "GRN-8001",
+      "extracted": "GRN-8001",
+      "raw": "GRN-8001",
+      "correct": true,
+      "field_confidence": 0.922,
+      "ocr_confidence": 0.991,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "GRN-8001",
+      "doc_type": "goods_receipt",
+      "capture": "clean_digital",
+      "field": "po_number",
+      "expected": "PO-6001",
+      "extracted": "PO-6001",
+      "raw": "PO-6001",
+      "correct": true,
+      "field_confidence": 0.927,
+      "ocr_confidence": 0.955,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "GRN-8001",
+      "doc_type": "goods_receipt",
+      "capture": "clean_digital",
+      "field": "line_items",
+      "expected": 2,
+      "extracted": 2,
+      "correct": true,
+      "field_confidence": 0.496,
+      "ocr_confidence": null,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1009",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "supplier_name",
+      "expected": "Alpine Ski House",
+      "extracted": "Alpine Ski House",
+      "raw": "Alpine Ski House",
+      "correct": true,
+      "field_confidence": 0.834,
+      "ocr_confidence": 0.994,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1009",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "invoice_id",
+      "expected": "INV-1009",
+      "extracted": "INV-1009",
+      "raw": "INV-1009",
+      "correct": true,
+      "field_confidence": 0.923,
+      "ocr_confidence": 0.99,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1009",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "po_number",
+      "expected": "PO-5009",
+      "extracted": "PO-5009",
+      "raw": "PO-5009",
+      "correct": true,
+      "field_confidence": 0.927,
+      "ocr_confidence": 0.984,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1009",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "invoice_date",
+      "expected": "2026-11-12",
+      "extracted": "2026-11-12",
+      "raw": "Nov 12, 2026",
+      "correct": true,
+      "field_confidence": 0.926,
+      "ocr_confidence": 0.945,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1009",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "due_date",
+      "expected": "2026-12-12",
+      "extracted": "2026-12-12",
+      "raw": "Dec 12, 2026",
+      "correct": true,
+      "field_confidence": 0.923,
+      "ocr_confidence": 0.912,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1009",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "currency",
+      "expected": "USD",
+      "extracted": "USD",
+      "raw": "USD",
+      "correct": true,
+      "field_confidence": 0.904,
+      "ocr_confidence": 0.998,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1009",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "subtotal",
+      "expected": "1910.00",
+      "extracted": "1910.00",
+      "raw": "1,910.00",
+      "correct": true,
+      "field_confidence": 0.892,
+      "ocr_confidence": 0.966,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1009",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "tax",
+      "expected": "152.80",
+      "extracted": "152.80",
+      "raw": "152.80",
+      "correct": true,
+      "field_confidence": 0.924,
+      "ocr_confidence": 0.992,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1009",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "total",
+      "expected": "2062.80",
+      "extracted": "2062.80",
+      "raw": "2,062.80",
+      "correct": true,
+      "field_confidence": 0.904,
+      "ocr_confidence": 0.978,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1009",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "line_items",
+      "expected": 3,
+      "extracted": 3,
+      "correct": true,
+      "field_confidence": 0.7,
+      "ocr_confidence": null,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5009",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "po_number",
+      "expected": "PO-5009",
+      "extracted": "PO-5009",
+      "raw": "PO-5009",
+      "correct": true,
+      "field_confidence": 0.952,
+      "ocr_confidence": 0.949,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5009",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "supplier_name",
+      "expected": "Alpine Ski House",
+      "extracted": "Alpine Ski House",
+      "raw": "Alpine Ski House",
+      "correct": true,
+      "field_confidence": 0.938,
+      "ocr_confidence": 0.993,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5009",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "currency",
+      "expected": "USD",
+      "extracted": "USD",
+      "raw": "USD",
+      "correct": true,
+      "field_confidence": 0.983,
+      "ocr_confidence": 0.998,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5009",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "total",
+      "expected": "1252.80",
+      "extracted": "1252.80",
+      "raw": "1,252.80",
+      "correct": true,
+      "field_confidence": 0.968,
+      "ocr_confidence": 0.948,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5009",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "line_items",
+      "expected": 2,
+      "extracted": 2,
+      "correct": true,
+      "field_confidence": 0.71,
+      "ocr_confidence": null,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "GRN-7009",
+      "doc_type": "goods_receipt",
+      "capture": "clean_digital",
+      "field": "grn_number",
+      "expected": "GRN-7009",
+      "extracted": "GRN-7009",
+      "raw": "GRN-7009",
+      "correct": true,
+      "field_confidence": 0.953,
+      "ocr_confidence": 0.997,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "GRN-7009",
+      "doc_type": "goods_receipt",
+      "capture": "clean_digital",
+      "field": "po_number",
+      "expected": "PO-5009",
+      "extracted": "PO-5009",
+      "raw": "PO-5009",
+      "correct": true,
+      "field_confidence": 0.959,
+      "ocr_confidence": 0.953,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "GRN-7009",
+      "doc_type": "goods_receipt",
+      "capture": "clean_digital",
+      "field": "line_items",
+      "expected": 2,
+      "extracted": 2,
+      "correct": true,
+      "field_confidence": 0.662,
+      "ocr_confidence": null,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1010",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "supplier_name",
+      "expected": "Trey Research",
+      "extracted": "Trey Research",
+      "raw": "Trey Research",
+      "correct": true,
+      "field_confidence": 0.964,
+      "ocr_confidence": 0.998,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1010",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "invoice_id",
+      "expected": "INV-1010",
+      "extracted": "INV-1010",
+      "raw": "INV-1010",
+      "correct": true,
+      "field_confidence": 0.952,
+      "ocr_confidence": 0.98,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1010",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "po_number",
+      "expected": "PO-5010",
+      "extracted": "PO-5010",
+      "raw": "PO-5010",
+      "correct": true,
+      "field_confidence": 0.959,
+      "ocr_confidence": 0.985,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1010",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "invoice_date",
+      "expected": "2026-11-13",
+      "extracted": "2026-11-13",
+      "raw": "Nov 13, 2026",
+      "correct": true,
+      "field_confidence": 0.953,
+      "ocr_confidence": 0.942,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1010",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "due_date",
+      "expected": "2026-12-13",
+      "extracted": "2026-12-13",
+      "raw": "Dec 13, 2026",
+      "correct": true,
+      "field_confidence": 0.951,
+      "ocr_confidence": 0.921,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1010",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "currency",
+      "expected": "USD",
+      "extracted": "USD",
+      "raw": "USD",
+      "correct": true,
+      "field_confidence": 0.953,
+      "ocr_confidence": 0.998,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1010",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "subtotal",
+      "expected": "1170.00",
+      "extracted": "1170.00",
+      "raw": "1,170.00",
+      "correct": true,
+      "field_confidence": 0.971,
+      "ocr_confidence": 0.939,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1010",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "tax",
+      "expected": "93.60",
+      "extracted": "93.60",
+      "raw": "93.60",
+      "correct": true,
+      "field_confidence": 0.973,
+      "ocr_confidence": 0.99,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1010",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "total",
+      "expected": "1263.60",
+      "extracted": "1263.60",
+      "raw": "1,263.60",
+      "correct": true,
+      "field_confidence": 0.971,
+      "ocr_confidence": 0.948,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "INV-1010",
+      "doc_type": "invoice",
+      "capture": "clean_digital",
+      "field": "line_items",
+      "expected": 2,
+      "extracted": 2,
+      "correct": true,
+      "field_confidence": 0.778,
+      "ocr_confidence": null,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5010",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "po_number",
+      "expected": "PO-5010",
+      "extracted": "PO-5010",
+      "raw": "PO-5010",
+      "correct": true,
+      "field_confidence": 0.952,
+      "ocr_confidence": 0.983,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5010",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "supplier_name",
+      "expected": "Trey Research",
+      "extracted": "Trey Research",
+      "raw": "Trey Research",
+      "correct": true,
+      "field_confidence": 0.973,
+      "ocr_confidence": 0.997,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5010",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "currency",
+      "expected": "USD",
+      "extracted": "USD",
+      "raw": "USD",
+      "correct": true,
+      "field_confidence": 0.983,
+      "ocr_confidence": 0.997,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5010",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "total",
+      "expected": "1263.60",
+      "extracted": "1263.60",
+      "raw": "1,263.60",
+      "correct": true,
+      "field_confidence": 0.968,
+      "ocr_confidence": 0.946,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "PO-5010",
+      "doc_type": "purchase_order",
+      "capture": "clean_digital",
+      "field": "line_items",
+      "expected": 2,
+      "extracted": 2,
+      "correct": true,
+      "field_confidence": 0.678,
+      "ocr_confidence": null,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "GRN-7010",
+      "doc_type": "goods_receipt",
+      "capture": "clean_digital",
+      "field": "grn_number",
+      "expected": "GRN-7010",
+      "extracted": "GRN-7010",
+      "raw": "GRN-7010",
+      "correct": true,
+      "field_confidence": 0.922,
+      "ocr_confidence": 0.991,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "GRN-7010",
+      "doc_type": "goods_receipt",
+      "capture": "clean_digital",
+      "field": "po_number",
+      "expected": "PO-5010",
+      "extracted": "PO-5010",
+      "raw": "PO-5010",
+      "correct": true,
+      "field_confidence": 0.927,
+      "ocr_confidence": 0.971,
+      "status": "extracted"
+    },
+    {
+      "doc_id": "GRN-7010",
+      "doc_type": "goods_receipt",
+      "capture": "clean_digital",
+      "field": "line_items",
+      "expected": 2,
+      "extracted": 2,
+      "correct": true,
+      "field_confidence": 0.725,
+      "ocr_confidence": null,
+      "status": "extracted"
+    }
+  ]
+}

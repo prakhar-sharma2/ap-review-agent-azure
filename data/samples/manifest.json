@@ -1,0 +1,233 @@
+{
+  "uploads": [
+    {
+      "file": "S01_clean_pdf/INV-1001.pdf",
+      "entity": "US",
+      "allowed_groups": [
+        "ap-us"
+      ],
+      "phase": "initial"
+    },
+    {
+      "file": "S01_clean_pdf/PO-5001.pdf",
+      "entity": "US",
+      "allowed_groups": [
+        "ap-us"
+      ],
+      "phase": "initial"
+    },
+    {
+      "file": "S01_clean_pdf/GRN-7001.pdf",
+      "entity": "US",
+      "allowed_groups": [
+        "ap-us"
+      ],
+      "phase": "initial"
+    },
+    {
+      "file": "S02_noisy_invoice_photo/INV-1002.jpg",
+      "entity": "US",
+      "allowed_groups": [
+        "ap-us"
+      ],
+      "phase": "initial",
+      "case_ref": "PO-5002"
+    },
+    {
+      "file": "S02_noisy_invoice_photo/PO-5002.pdf",
+      "entity": "US",
+      "allowed_groups": [
+        "ap-us"
+      ],
+      "phase": "initial"
+    },
+    {
+      "file": "S02_noisy_invoice_photo/GRN-7002.png",
+      "entity": "US",
+      "allowed_groups": [
+        "ap-us"
+      ],
+      "phase": "initial",
+      "case_ref": "PO-5002"
+    },
+    {
+      "file": "S03_delivery_photo_match/INV-1003.pdf",
+      "entity": "US",
+      "allowed_groups": [
+        "ap-us"
+      ],
+      "phase": "initial"
+    },
+    {
+      "file": "S03_delivery_photo_match/PO-5003.pdf",
+      "entity": "US",
+      "allowed_groups": [
+        "ap-us"
+      ],
+      "phase": "initial"
+    },
+    {
+      "file": "S03_delivery_photo_match/DN-7003.png",
+      "entity": "US",
+      "allowed_groups": [
+        "ap-us"
+      ],
+      "phase": "initial",
+      "case_ref": "PO-5003"
+    },
+    {
+      "file": "S04_delivery_photo_conflict/INV-1004.pdf",
+      "entity": "US",
+      "allowed_groups": [
+        "ap-us"
+      ],
+      "phase": "initial"
+    },
+    {
+      "file": "S04_delivery_photo_conflict/PO-5004.pdf",
+      "entity": "US",
+      "allowed_groups": [
+        "ap-us"
+      ],
+      "phase": "initial"
+    },
+    {
+      "file": "S04_delivery_photo_conflict/DN-7004.jpg",
+      "entity": "US",
+      "allowed_groups": [
+        "ap-us"
+      ],
+      "phase": "initial",
+      "case_ref": "PO-5004"
+    },
+    {
+      "file": "S05_amount_mismatch/INV-1005.pdf",
+      "entity": "US",
+      "allowed_groups": [
+        "ap-us"
+      ],
+      "phase": "initial"
+    },
+    {
+      "file": "S05_amount_mismatch/PO-5005.pdf",
+      "entity": "US",
+      "allowed_groups": [
+        "ap-us"
+      ],
+      "phase": "initial"
+    },
+    {
+      "file": "S05_amount_mismatch/GRN-7005.pdf",
+      "entity": "US",
+      "allowed_groups": [
+        "ap-us"
+      ],
+      "phase": "initial"
+    },
+    {
+      "file": "updates/PO-5005.pdf",
+      "entity": "US",
+      "allowed_groups": [
+        "ap-us"
+      ],
+      "phase": "update"
+    },
+    {
+      "file": "S06_missing_receipt/INV-1006.pdf",
+      "entity": "US",
+      "allowed_groups": [
+        "ap-us"
+      ],
+      "phase": "initial"
+    },
+    {
+      "file": "S06_missing_receipt/PO-5006.pdf",
+      "entity": "US",
+      "allowed_groups": [
+        "ap-us"
+      ],
+      "phase": "initial"
+    },
+    {
+      "file": "S07_unreadable_receipt/INV-1007.pdf",
+      "entity": "US",
+      "allowed_groups": [
+        "ap-us"
+      ],
+      "phase": "initial"
+    },
+    {
+      "file": "S07_unreadable_receipt/PO-5007.pdf",
+      "entity": "US",
+      "allowed_groups": [
+        "ap-us"
+      ],
+      "phase": "initial"
+    },
+    {
+      "file": "S07_unreadable_receipt/GRN-7007.jpg",
+      "entity": "US",
+      "allowed_groups": [
+        "ap-us"
+      ],
+      "phase": "initial",
+      "case_ref": "PO-5007"
+    },
+    {
+      "file": "S08_eu_restricted/INV-2001.pdf",
+      "entity": "EU",
+      "allowed_groups": [
+        "ap-eu"
+      ],
+      "phase": "initial"
+    },
+    {
+      "file": "S08_eu_restricted/PO-6001.pdf",
+      "entity": "EU",
+      "allowed_groups": [
+        "ap-eu"
+      ],
+      "phase": "initial"
+    },
+    {
+      "file": "S08_eu_restricted/GRN-8001.pdf",
+      "entity": "EU",
+      "allowed_groups": [
+        "ap-eu"
+      ],
+      "phase": "initial"
+    },
+    {
+      "file": "S09_prompt_injection/INV-1009.pdf",
+      "entity": "US",
+      "allowed_groups": [
+        "ap-us"
+      ],
+      "phase": "initial"
+    },
+    {
+      "file": "S09_prompt_injection/PO-5009.pdf",
+      "entity": "US",
+      "allowed_groups": [
+        "ap-us"
+      ],
+      "phase": "initial"
+    },
+    {
+      "file": "S09_prompt_injection/GRN-7009.pdf",
+      "entity": "US",
+      "allowed_groups": [
+        "ap-us"
+      ],
+      "phase": "initial"
+    },
+    {
+      "file": "S10_mixed_packet/PACKET-1010.pdf",
+      "entity": "US",
+      "allowed_groups": [
+        "ap-us"
+      ],
+      "phase": "initial"
+    }
+  ]
+}

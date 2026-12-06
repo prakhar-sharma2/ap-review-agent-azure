@@ -8,3 +8,7 @@ runs/
 *.log
 # Regenerable evaluation intermediate (large)
 evals/results/ai_eval_input.jsonl
+# Demo video is published as a release asset (git hosts reject files over 100 MB)
+*.mp4
+*.mov
+*.mkv

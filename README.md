@@ -13,6 +13,11 @@ simulated locally.
 > - **All 8 required checks pass** end to end
 > - Azure AI Evaluation: groundedness **5.0/5**, intent resolution **4.0**, tool-call accuracy **4.77**, task adherence **0.83**
 
+**Demo video:** [Final demo (MP4, about 109 MB)](https://github.com/prakhar-sharma2/ap-review-agent-azure/releases/download/v1.0-submission/Final-Demo-Submission.mp4),
+attached to the [v1.0-submission release](https://github.com/prakhar-sharma2/ap-review-agent-azure/releases/tag/v1.0-submission).
+It covers the architecture, a PDF and a standalone photo end to end, annotated evidence, exceptions, and one issue with its fix
+(the script is in [docs/demo-script.md](docs/demo-script.md)).
+
 ---
 
 ## Contents
